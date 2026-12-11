@@ -7,11 +7,11 @@
   --black: #100d0d;
   --deep-charcoal: #20191a;
   --warm-dark: #2b2120;
-  --blood-amber: #4c1f1f;
+  --blood-amber: #4a2f22;
   --ember-gold: #b39892;
   --pale-cream: #fef2ed;
   --fog-white: #fef2ed;
-  --red-dusk: #3b1517;
+  --red-dusk: #3a2519;
   --muted-bronze: #564744;
 
   /* Strong easing curves */
@@ -79,7 +79,7 @@ body {
 
 /* Text selection */
 ::selection {
-  background: #4c1f1f;
+  background: #4a2f22;
   color: #fef2ed;
 }
 

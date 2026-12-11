@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: "Cast",      href: "#cast" },
   { label: "Festivals", href: "#festivals" },
   { label: "Credits",   href: "#credits" },
+  { label: "Team",      href: "#team" },
 ];
 
 const easeOut = [0.23, 1, 0.32, 1] as const;

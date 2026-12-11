@@ -13,6 +13,7 @@ const SECTIONS = [
   { id: "statement",  label: "Statement" },
   { id: "bts",        label: "Behind the Scenes" },
   { id: "credits",    label: "Credits" },
+  { id: "team",       label: "Team" },
 ];
 
 const easeOut = [0.23, 1, 0.32, 1] as const;

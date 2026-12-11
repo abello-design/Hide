@@ -15,7 +15,7 @@ import Lightbox from "./Lightbox";
 
 const LOGLINE =
   "A reclusive hunter clashes with her ambitious son over whether or not to capitalize on a tragic, coveted family heirloom.";
-const GROUND = "#3b1517"; // the hero floods into this
+const GROUND = "#3a2519"; // deep leather brown (was oxblood red; changed at the client's request)
 const CREAM = "#fef2ed";
 
 export default function Premise({ poster = null }: { poster?: string | null }) {

@@ -11,10 +11,26 @@ import Statement from "@/app/components/Statement";
 import BTSGallery from "@/app/components/BTSGallery";
 import Credits from "@/app/components/Credits";
 import Footer from "@/app/components/Footer";
+import TeamSection from "@/app/components/TeamSection";
 import fs from "fs";
 import path from "path";
 
 // The poster appears in the Premise as soon as an image is dropped into public/poster/ (first file by name).
+// Team portraits: public/team/<slug>.(jpg|png|webp), shown as soon as they are added.
+function findTeamPhotos(): Record<string, string> {
+  try {
+    const dir = path.join(process.cwd(), "public", "team");
+    const out: Record<string, string> = {};
+    for (const f of fs.readdirSync(dir).sort()) {
+      const m = f.match(/^(.+)\.(jpe?g|png|webp|avif)$/i);
+      if (m && !out[m[1]]) out[m[1]] = `/team/${encodeURIComponent(f)}`;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
 function findPoster(): string | null {
   try {
     const dir = path.join(process.cwd(), "public", "poster");
@@ -37,6 +53,7 @@ export default function Home() {
       <Statement />
       <BTSGallery />
       <Credits />
+      <TeamSection photos={findTeamPhotos()} />
       <Footer />
       <SectionFX />
       <SmoothScroll />

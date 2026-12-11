@@ -9,10 +9,11 @@ import { useEffect } from "react";
  *   Hero → Premise     the leather tears open straight onto the Premise (in Hero itself)
  *   Premise → Cast     Cast slides over; Premise sinks back and darkens
  *   Cast → Festivals   an angled wipe sweeps across; Cast drifts aside
- *   Festivals → Statement  the oxblood rises with a torn edge
+ *   Festivals → Statement  the Statement rises with a torn edge
  *   Statement → BTS    BTS lands like a print set down, tilted then settling flat
  *   BTS → Credits      fade to black
- *   Credits → Footer   the credits lift away and the footer is revealed underneath
+ *   Credits → Team     the Team opens from the middle like a curtain parting
+ *   Team → Footer      the Team lifts away and the footer is revealed underneath
  * Everything is scroll-linked and off under reduced motion (plain scrolling then).
  * Also pins each section's leather tile to the page (--lp-y) and records each section's
  * natural top (data-top) for the nav links.
@@ -102,10 +103,18 @@ const EFFECTS: Record<string, FX> = {
     covered: ({ el, e }) => dim(el, ease(e, 0.7)), // all the way to black
   },
   credits: {
-    stick: false,
+    stick: true,
     enter: ({ el, e }) => {
       const k = ease(clamp((e - 0.15) / 0.85), 1); // starts once BTS is mostly dark
       el.style.opacity = k < 0.999 ? k.toFixed(3) : "";
+    },
+    covered: ({ el, e }) => dim(el, 0.55 * ease(e, 1)),
+  },
+  team: {
+    stick: false,
+    enter: ({ el, e }) => {
+      const k = 1 - ease(e, 0.85);
+      el.style.clipPath = k > 0.001 ? `inset(0 ${(50 * k).toFixed(2)}% 0 ${(50 * k).toFixed(2)}%)` : "";
     },
   },
   contact: { stick: false },

@@ -15,19 +15,19 @@ const config: Config = {
         black: "#100d0d",            // plum black
         "deep-charcoal": "#20191a",  // shadow
         "warm-dark": "#2b2120",      // cabin brown
-        "blood-amber": "#4c1f1f",    // oxblood
+        "blood-amber": "#4a2f22",    // saddle brown (was oxblood)
         "ember-gold": "#b39892",     // accent: lifted flesh/mauve, readable on dark (replaces gold)
         "pale-cream": "#fef2ed",     // title cream
         "fog-white": "#fef2ed",
-        "red-dusk": "#3b1517",       // deep oxblood ground
+        "red-dusk": "#3a2519",       // deep leather brown (was oxblood ground)
         "muted-bronze": "#564744",   // mauve brown
         plum: "#100d0d",
         shadow: "#20191a",
         cabin: "#2b2120",
         mauve: "#564744",
         daylight: "#887772",
-        oxblood: "#4c1f1f",
-        blood: "#3b1517",
+        oxblood: "#4a2f22", // name kept; now the hero leather's saddle brown (client didn't want red)
+        blood: "#3a2519", // now deep leather brown
         flesh: "#53292c",
         rose: "#b39892",
         cream: "#fef2ed",
