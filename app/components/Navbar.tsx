@@ -11,7 +11,6 @@ import { CAST } from "@/app/lib/cast-data";
 const NAV_LINKS = [
   { label: "Premise",   href: "#premise" },
   { label: "Cast",      href: "#cast" },
-  { label: "Frames",    href: "#frames" },
   { label: "Festivals", href: "#festivals" },
   { label: "Credits",   href: "#credits" },
 ];

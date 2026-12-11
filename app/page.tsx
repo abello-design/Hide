@@ -6,7 +6,6 @@ import SideNav from "@/app/components/SideNav";
 import Hero from "@/app/components/Hero";
 import Premise from "@/app/components/Premise";
 import Cast from "@/app/components/Cast";
-import Reel from "@/app/components/Reel";
 import Festivals from "@/app/components/Festivals";
 import Statement from "@/app/components/Statement";
 import BTSGallery from "@/app/components/BTSGallery";
@@ -34,7 +33,6 @@ export default function Home() {
       <Hero />
       <Premise poster={findPoster()} />
       <Cast />
-      <Reel />
       <Festivals />
       <Statement />
       <BTSGallery />

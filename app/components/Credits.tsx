@@ -68,7 +68,7 @@ export default function Credits() {
     <section id="credits" className="leather-ground relative w-full bg-[#0b0909] text-cream py-24 md:py-32 overflow-hidden">
       <div data-reveal="" className="px-6 md:px-12 flex items-center justify-between gap-6 mb-10">
         <div className="flex items-center gap-5">
-          <span className="font-body text-[11px] tracking-[0.3em] text-cream/60">07</span>
+          <span className="font-body text-[11px] tracking-[0.3em] text-cream/60">06</span>
           <span className="h-px w-12 bg-cream/25" aria-hidden="true" />
           <h2 className="font-body text-[11px] tracking-[0.3em] uppercase text-cream/70">Credits</h2>
         </div>

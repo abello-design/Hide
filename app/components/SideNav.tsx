@@ -9,7 +9,6 @@ const SECTIONS = [
   { id: "hero",       label: "Home" },
   { id: "premise",    label: "Premise" },
   { id: "cast",       label: "Cast" },
-  { id: "frames",     label: "Frames" },
   { id: "festivals",  label: "Festivals" },
   { id: "statement",  label: "Statement" },
   { id: "bts",        label: "Behind the Scenes" },

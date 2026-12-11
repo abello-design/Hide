@@ -53,7 +53,7 @@ export default function Statement() {
   return (
     <section id="statement" className="leather-ground relative w-full bg-oxblood text-cream py-24 md:py-36 overflow-hidden">
       <div data-reveal="" className="px-6 md:px-12 flex items-center gap-5 mb-14 md:mb-20">
-        <span className="font-body text-[11px] tracking-[0.3em] text-cream/60">05</span>
+        <span className="font-body text-[11px] tracking-[0.3em] text-cream/60">04</span>
         <span className="h-px w-12 bg-cream/25" aria-hidden="true" />
         <h2 className="font-body text-[11px] tracking-[0.3em] uppercase text-cream/70">Director&rsquo;s Statement</h2>
       </div>

@@ -8,8 +8,7 @@ import { useEffect } from "react";
  * How the next one arrives (and how the held one reacts) changes at each boundary:
  *   Hero → Premise     the leather tear (in Hero itself)
  *   Premise → Cast     Cast slides over; Premise sinks back and darkens
- *   Cast → Frames      Frames opens like a cinema aperture, letterbox to full frame
- *   Frames → Festivals an angled wipe sweeps across; Frames drifts aside
+ *   Cast → Festivals   an angled wipe sweeps across; Cast drifts aside
  *   Festivals → Statement  the oxblood rises with a torn edge
  *   Statement → BTS    BTS lands like a print set down, tilted then settling flat
  *   BTS → Credits      fade to black
@@ -56,18 +55,10 @@ const EFFECTS: Record<string, FX> = {
     enter: ({ el, e }) => {
       el.style.boxShadow = e > 0 && e < 1 ? "0 -30px 70px -10px rgba(0,0,0,0.7)" : "";
     },
-    covered: ({ el, e }) => dim(el, 0.55 * ease(e, 1)),
-  },
-  frames: {
-    stick: true,
-    enter: ({ el, e }) => {
-      const k = 1 - ease(e, 0.8);
-      el.style.clipPath = k > 0.001 ? `inset(${(18 * k).toFixed(2)}% ${(9 * k).toFixed(2)}%)` : "";
-    },
     covered: ({ el, e }) => {
       const k = ease(e, 1);
       el.style.transform = k > 0.001 ? `translateX(${(-6 * k).toFixed(2)}vw)` : "";
-      dim(el, 0.4 * k);
+      dim(el, 0.45 * k);
     },
   },
   festivals: {
