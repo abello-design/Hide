@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LeatherAlign from "@/app/components/LeatherAlign";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Navbar from "@/app/components/Navbar";
@@ -24,6 +25,7 @@ export default function ActorPage({ params }: { params: { slug: string } }) {
   return (
     <main className="leather-ground min-h-screen bg-plum text-cream overflow-x-hidden">
       <Navbar />
+      <LeatherAlign />
 
       <div className="px-6 md:px-12 pt-28 md:pt-36 pb-20">
         <Link

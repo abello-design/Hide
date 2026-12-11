@@ -1,4 +1,5 @@
 import Navbar from "@/app/components/Navbar";
+import LeatherAlign from "@/app/components/LeatherAlign";
 import SideNav from "@/app/components/SideNav";
 import Hero from "@/app/components/Hero";
 import Premise from "@/app/components/Premise";
@@ -37,6 +38,7 @@ export default function Home() {
       <BTSGallery />
       <Credits />
       <Footer />
+      <LeatherAlign />
     </main>
   );
 }

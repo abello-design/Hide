@@ -133,24 +133,25 @@ button:active {
   }
 }
 
-/* Faint pebbled leather behind every section but the hero, blended into each section's colour, in patches that fade into one another.
-   One seamless 1024px tile; each section starts at a different spot so the patches never line up. */
+/* Faint pebbled leather behind every section but the hero, in soft patches that fade into one another.
+   One seamless 1024px tile with its colour baked in (no blend modes). LeatherAlign pins every section's tile
+   to the page, so the leather runs on unbroken across section edges and only the section colour changes. */
 .leather-ground {
-  background-image: url("/texture/leather-patches.webp");
-  background-size: 1024px 1024px;
-  background-repeat: repeat;
-  background-position: var(--lp, 0 0);
-  /* The tile is neutral grey; soft-light mixes it into each section's own colour so it reads as dyed hide. */
-  background-blend-mode: soft-light;
+  /* leather on top; under it, the colour of the section above fading into this one; then this section's colour */
+  background-image: url("/texture/leather-patches.webp"),
+    linear-gradient(to bottom, var(--prev, transparent) 0, transparent clamp(180px, 28vh, 320px));
+  background-size: 1024px 1024px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  background-position: 0 var(--lp-y, 0px), 0 0;
 }
-#premise { --lp: 310px -140px; }
-#cast { --lp: -420px 380px; }
-#frames { --lp: 150px 520px; }
-#festivals { --lp: -700px -60px; }
-#statement { --lp: 520px 260px; }
-#bts { --lp: -230px -470px; }
-#credits { --lp: 640px 90px; }
-#contact { --lp: -90px 700px; }
+/* The colour each section fades in from (the section above it). */
+#cast { --prev: #3b1517; }      /* from Premise */
+#frames { --prev: #100d0d; }    /* from Cast */
+#festivals { --prev: #2b2120; } /* from Frames */
+#statement { --prev: #20191a; } /* from Festivals */
+#bts { --prev: #4c1f1f; }       /* from Statement */
+#credits { --prev: #241b1a; }   /* from BTS */
+#contact { --prev: #0b0909; }   /* from Credits */
 
 /* The Frames strip scrolls sideways by swipe or drag; no scrollbar track under the stills. */
 .reel-strip { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
