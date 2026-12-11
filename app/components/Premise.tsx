@@ -22,7 +22,7 @@ export default function Premise({ poster = null }: { poster?: string | null }) {
   return (
     <section
       id="premise"
-      className="leather-ground relative w-full overflow-hidden py-24 md:py-32 -mt-[100svh] motion-reduce:mt-0"
+      className="leather-ground relative w-full min-h-[100svh] flex flex-col justify-center overflow-hidden py-24 md:py-32 -mt-[100svh] motion-reduce:mt-0"
       style={{ backgroundColor: GROUND, color: CREAM }}
     >
       <div data-reveal="" className="px-6 md:px-12 flex items-center gap-5 mb-12 md:mb-16">

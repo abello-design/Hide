@@ -6,7 +6,7 @@ import { useEffect } from "react";
  * SECTION TRANSITIONS — every boundary on the home page moves differently.
  * Sections stack: when one runs out, it holds in place and the next comes in over it.
  * How the next one arrives (and how the held one reacts) changes at each boundary:
- *   Hero → Premise     the leather tear (in Hero itself)
+ *   Hero → Premise     the leather tears open straight onto the Premise (in Hero itself)
  *   Premise → Cast     Cast slides over; Premise sinks back and darkens
  *   Cast → Festivals   an angled wipe sweeps across; Cast drifts aside
  *   Festivals → Statement  the oxblood rises with a torn edge
@@ -29,7 +29,7 @@ const TEAR = Array.from({ length: 29 }, (_, i) => {
   return [x, d] as const;
 });
 
-type Ctx = { el: HTMLElement; e: number; vh: number };
+type Ctx = { el: HTMLElement; e: number; vh: number; y: number; top: number };
 type FX = { stick: boolean; enter?: (c: Ctx) => void; covered?: (c: Ctx) => void };
 
 const dim = (el: HTMLElement, v: number) => el.style.setProperty("--dim", v.toFixed(3));
@@ -40,8 +40,9 @@ const EFFECTS: Record<string, FX> = {
     stick: true,
     // Until it reaches its place, hold it at the top of the screen: it fades in through the opener
     // where it sits instead of rising into view.
-    enter: ({ el, e, vh }) => {
-      el.style.setProperty("--ty", `${(-(1 - e) * vh).toFixed(1)}px`);
+    // It sits under the opener from the very top of the page, so the tear opens straight onto it.
+    enter: ({ el, y, top }) => {
+      el.style.setProperty("--ty", `${(-Math.max(0, top - y)).toFixed(1)}px`);
     },
     covered: ({ el, e }) => {
       const k = ease(e, 1);
@@ -160,11 +161,11 @@ export default function SectionFX() {
         const fx = EFFECTS[el.id];
         if (!fx) return;
         const e = clamp((y + vh - tops[i]) / vh); // this section coming in: 0 → 1
-        fx.enter?.({ el, e, vh });
+        fx.enter?.({ el, e, vh, y, top: tops[i] });
         const next = flow[i + 1];
         if (next && fx.covered) {
           const en = clamp((y + vh - tops[i + 1]) / vh); // the next section coming in over this one
-          fx.covered({ el, e: en, vh });
+          fx.covered({ el, e: en, vh, y, top: tops[i] });
         }
       });
       if (footer) {

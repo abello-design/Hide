@@ -4,39 +4,29 @@
 import { useEffect, useRef, useState } from "react";
 
 /*
- * HOME OPENER — leather that splits into flesh.
- * A pebbled hide, drawn live (WebGL2) and lit by a soft light that follows the cursor.
- * Under it is the raw flesh from the film's title card.
- * - The hide does not react to the cursor. A soft light drifts across it slowly on its own.
- * - Scroll: the opener holds still while the leather tears all the way open down a jagged seam (the title splits HI | DE).
- *   "An Alexander Bello Film" sits on the flesh in the gap; the flesh fills the screen and settles into the Premise
- *   red, then the page moves on. It never closes back.
+ * HOME OPENER — leather that tears open onto the Premise.
+ * A pebbled hide, drawn live (WebGL2), with a soft light drifting slowly across it. It does not react to the cursor.
+ * Scroll: the opener holds still while the leather tears all the way open down a jagged seam (the title splits
+ * HI | DE). Through the tear is the Premise itself, the poster and the logline, already in place underneath
+ * (SectionFX holds it there). Once the hide is fully open the page moves on. It never closes back.
  * Fallback (no WebGL2, or first paint): a still leather rendered from the same shader.
  */
 
 const POSTER = "/hero/leather.jpg";
 const POSTER_TALL = "/hero/leather-tall.jpg";
-const FLESH = "/hero/flesh.jpg";
-const GROUND = "#3b1517"; // must match the Premise ground
 
 // Scroll story while the opener is pinned (p = 0..1 of the pinned stretch): the tear opens all the way and stays open.
 const smooth = (t: number) => t * t * (3 - 2 * t);
 function splitAt(p: number) {
-  return p < 0.6 ? smooth(p / 0.6) : 1;
+  return p < 0.85 ? smooth(p / 0.85) : 1;
 }
 // After the flesh has settled into the Premise red, the whole opener fades away and the Premise
 // (already sitting underneath, see Premise's negative top margin) fades in in its place.
-const fadeAt = (p: number) => smooth(Math.min(1, Math.max(0, (p - 0.7) / 0.3)));
-// The credit fades in once the gap is wide enough for it (phones need a wider gap).
-const cardStart = () => (window.innerWidth < 768 ? 0.4 : 0.26);
+const fadeAt = (p: number) => smooth(Math.min(1, Math.max(0, (p - 0.88) / 0.12)));
 
 // DRAFT COPY — not from the client. Needs Adam's approval before launch.
 const DRAFT_SELECTION = ["Official Selection", "Dances with Films", "New York, January 2027"] as const;
 
-function hexToVec(hex: string) {
-  const n = parseInt(hex.slice(1), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => (v / 255).toFixed(4)).join(",");
-}
 
 const VERT = `#version 300 es
 in vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
@@ -113,34 +103,20 @@ void main(){
   // Each leather hw is pulled away from the seam, so the texture travels with it.
   vec2 lf = frag + vec2(sign(d) * -hw * uRes.x, 0.);
 
-  // Touch cuts: from the cut map, with a torn edge.
-  float c = texture(uCut, uv).r;
-  float edgeN = fbm(frag / m * 22. + 4.);
-  float cutV = c * (.65 + .7*edgeN);
-  float cut = smoothstep(.42, .5, cutV);
-
-  float open = max(seamOpen, cut);
-
-  // Depth: flesh is shadowed just inside the edge.
-  float seamDepth = smoothstep(0., .03, hw - abs(d));
-  float cutDepth = smoothstep(.5, .8, cutV);
-  float depth = seamOpen > .5 ? seamDepth : cutDepth;
-  vec3 F = flesh(uv) * mix(.35, 1., depth);
-
-  // Leather, with a curled lip and cast shadow where it has been cut or torn.
+  // Leather, with a curled lip where it has been torn.
   vec3 Lc = leather(lf, uv);
   float seamLip = (1. - smoothstep(0., .014, abs(d) - hw)) * step(.0005, hw);
-  float cutLip = smoothstep(.22, .42, cutV);
-  float lip = max(seamLip, cutLip);
-  Lc *= mix(1., .55, lip);
-  Lc += vec3(.07,.045,.035) * smoothstep(.6, 1., lip);   // the raised edge catches light
-
-  vec3 col = mix(Lc, F, open);
-
+  Lc *= mix(1., .55, seamLip);
+  Lc += vec3(.07,.045,.035) * smoothstep(.6, 1., seamLip);   // the raised edge catches light
   float vig = smoothstep(1.25, .35, length((uv-.5)*vec2(uRes.x/m, uRes.y/m)));
-  col *= mix(.55, 1., vig);
-  col = mix(col, vec3(${hexToVec(GROUND)}), smoothstep(.8, 1., uSplit));
-  o = vec4(pow(col, vec3(.95)), 1.);
+  Lc *= mix(.55, 1., vig);
+
+  // Through the opening there is nothing: the Premise (poster and logline) underneath shows through,
+  // darkened only by the soft shadow the torn edges cast into the gap.
+  float edgeShadow = 1. - smoothstep(0., .045, hw - abs(d));
+  vec3 col = mix(pow(Lc, vec3(.95)), vec3(0.), seamOpen);
+  float a = mix(1., .72 * edgeShadow, seamOpen);
+  o = vec4(col, a);
 }`;
 
 function compile(gl: WebGL2RenderingContext, type: number, src: string) {
@@ -151,15 +127,6 @@ function compile(gl: WebGL2RenderingContext, type: number, src: string) {
   return s;
 }
 
-function loadImg(src: string) {
-  return new Promise<HTMLImageElement>((res, rej) => {
-    const i = new Image();
-    i.decoding = "async";
-    i.onload = () => res(i);
-    i.onerror = rej;
-    i.src = src;
-  });
-}
 
 export default function Hero() {
   const wrapRef = useRef<HTMLElement>(null);
@@ -177,8 +144,6 @@ export default function Hero() {
     // The title splits with the leather (CSS variables read by the two halves and the credit in the gap).
     const setSplitVar = (v: number) => {
       wrap.style.setProperty("--split", v.toFixed(4));
-      const card = Math.min(1, Math.max(0, (v - cardStart()) / 0.16));
-      wrap.style.setProperty("--card", card.toFixed(3));
     };
     const progress = () => {
       const r = wrap.getBoundingClientRect();
@@ -329,15 +294,6 @@ export default function Hero() {
     const onScrollReduced = () => { if (reduced) setSplitVar(0); };
     window.addEventListener("scroll", onScrollReduced, { passive: true });
 
-    loadImg(FLESH).then((img) => {
-      if (!alive) return;
-      gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D, fleshTex);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-      gl.uniform2f(uFleshSize, img.width, img.height);
-      if (reduced) paintStatic();
-    }).catch(() => { /* placeholder colour stays */ });
 
     if (reduced) { paintStatic(); setReady(true); }
     else { draw(0); setReady(true); io.observe(wrap); start(); }
@@ -364,7 +320,7 @@ export default function Hero() {
 
   return (
     <section id="hero" ref={wrapRef} className="relative w-full h-[240svh] motion-reduce:h-auto select-none pointer-events-none">
-      <div ref={stageRef} className="sticky top-0 w-full h-[100svh] min-h-[560px] overflow-hidden bg-[#2a1913] pointer-events-auto" style={{ opacity: "calc(1 - var(--fade, 0))" }}>
+      <div ref={stageRef} className="sticky top-0 w-full h-[100svh] min-h-[560px] overflow-hidden pointer-events-auto" style={{ opacity: "calc(1 - var(--fade, 0))" }}>
       <picture>
         <source media="(orientation: portrait)" srcSet={POSTER_TALL} />
         <img
@@ -393,28 +349,6 @@ export default function Hero() {
         </h1>
         <p className="mt-5 md:mt-7 font-body text-[11px] md:text-xs tracking-[0.42em] uppercase text-[#fef2ed]/85" style={{ animation: "hideFade 1.2s 0.6s both" }}>
           <span className="block" style={{ opacity: "calc(1 - var(--split, 0) * 6)" }}>A film by Alexander Bello</span>
-        </p>
-      </div>
-
-      {/* The credit, on the flesh in the gap. Clipped to the opening so the leather edges uncover it.
-          Wording from the film's end credits. */}
-      <div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none px-6"
-        style={{
-          clipPath: "inset(0 calc(50% - var(--split, 0) * 62vw + 0.5vw))",
-          // the credit clears out early in the fade, so it never sits on top of the Premise headline
-          opacity: "calc(var(--card, 0) * (1 - var(--fade, 0) * 2.5))",
-        }}
-      >
-        <p className="text-center text-[#fef2ed]" style={{ textShadow: "0 2px 18px rgba(28,6,8,0.75), 0 1px 2px rgba(28,6,8,0.6)" }}>
-          <span className="block font-body text-[10px] md:text-[11px] tracking-[0.5em] uppercase text-[#fef2ed]/85">An</span>
-          <span className="block mt-3 md:mt-4 font-display font-light leading-[0.95]" style={{ fontSize: "clamp(2.1rem, 4.6vw, 4.8rem)", letterSpacing: "0.02em" }}>
-            Alexander
-            <br className="md:hidden" />
-            <span className="hidden md:inline"> </span>
-            Bello
-          </span>
-          <span className="block mt-3 md:mt-4 font-body text-[10px] md:text-[11px] tracking-[0.5em] uppercase text-[#fef2ed]/85">Film</span>
         </p>
       </div>
 
