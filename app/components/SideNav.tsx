@@ -69,14 +69,15 @@ export default function SideNav() {
           {SECTIONS.map(({ id, label }, i) => {
             const isActive = active === id;
             const isHovered = hovered === id;
-            const showLabel = isActive || isHovered;
+            // Labels only on hover: an always-on label sat on top of the page's left-hand text.
+            const showLabel = isHovered;
 
             return (
               <div key={id} className="flex flex-col items-center">
                 <button
                   onClick={() => scrollTo(id)}
                   onMouseEnter={() => setHovered(id)}
-                  className="relative flex items-center py-2.5 pl-2 pr-10"
+                  className="relative flex items-center py-2.5 px-2"
                   aria-label={`Go to ${label}`}
                   aria-current={isActive ? "true" : undefined}
                 >
@@ -110,11 +111,10 @@ export default function SideNav() {
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: -4 }}
                         transition={{ duration: 0.18, ease: easeOut }}
-                        className="absolute left-6 font-body text-[9px] tracking-[0.28em] uppercase whitespace-nowrap"
+                        className="absolute left-7 px-2 py-1 rounded-sm font-body text-[9px] tracking-[0.28em] uppercase whitespace-nowrap pointer-events-none"
                         style={{
-                          color: isActive
-                            ? "rgba(254,242,237,0.85)"
-                            : "rgba(254,242,237,0.5)",
+                          color: isActive ? "rgba(254,242,237,0.9)" : "rgba(254,242,237,0.7)",
+                          backgroundColor: "rgba(16,13,13,0.88)",
                         }}
                       >
                         {label}
