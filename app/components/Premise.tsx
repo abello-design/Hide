@@ -269,7 +269,7 @@ function Poster({ src }: { src: string }) {
         onPointerMove={onMove}
         onPointerLeave={onLeave}
         aria-label="View the HIDE poster full size"
-        style={{ rotateX: rotX, rotateY: rotY, width: "clamp(200px, 21vw, 340px)", aspectRatio: "27 / 40" }}
+        style={{ rotateX: rotX, rotateY: rotY, width: "clamp(200px, 21vw, 340px)", aspectRatio: "2 / 3" }}
         className="group relative block overflow-hidden cursor-zoom-in shadow-[0_30px_60px_-25px_rgba(0,0,0,0.7)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fef2ed]"
       >
         <Image src={src} alt="HIDE film poster" fill sizes="(max-width: 1024px) 60vw, 21vw" className="object-cover" draggable={false} />
@@ -281,7 +281,7 @@ function Poster({ src }: { src: string }) {
       </figcaption>
     </figure>
     {/* Outside the figure: its perspective would trap the fixed overlay inside the poster's box. */}
-    <Lightbox images={[src]} currentIndex={view} onClose={() => setView(null)} onPrev={() => {}} onNext={() => {}} aspect="27 / 40" alt="HIDE film poster" />
+    <Lightbox images={[src]} currentIndex={view} onClose={() => setView(null)} onPrev={() => {}} onNext={() => {}} aspect="2 / 3" alt="HIDE film poster" />
     </>
   );
 }
