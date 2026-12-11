@@ -135,23 +135,13 @@ button:active {
 
 /* Faint pebbled leather behind every section but the hero, in soft patches that fade into one another.
    One seamless 1024px tile with its colour baked in (no blend modes). LeatherAlign pins every section's tile
-   to the page, so the leather runs on unbroken across section edges and only the section colour changes. */
+   to the page, so the leather runs on unbroken across section edges. Each section keeps only its own colour. */
 .leather-ground {
-  /* leather on top; under it, the colour of the section above fading into this one; then this section's colour */
-  background-image: url("/texture/leather-patches.webp"),
-    linear-gradient(to bottom, var(--prev, transparent) 0, transparent clamp(180px, 28vh, 320px));
-  background-size: 1024px 1024px, 100% 100%;
-  background-repeat: repeat, no-repeat;
-  background-position: 0 var(--lp-y, 0px), 0 0;
+  background-image: url("/texture/leather-patches.webp");
+  background-size: 1024px 1024px;
+  background-repeat: repeat;
+  background-position: 0 var(--lp-y, 0px);
 }
-/* The colour each section fades in from (the section above it). */
-#cast { --prev: #3b1517; }      /* from Premise */
-#frames { --prev: #100d0d; }    /* from Cast */
-#festivals { --prev: #2b2120; } /* from Frames */
-#statement { --prev: #20191a; } /* from Festivals */
-#bts { --prev: #4c1f1f; }       /* from Statement */
-#credits { --prev: #241b1a; }   /* from BTS */
-#contact { --prev: #0b0909; }   /* from Credits */
 
 /* The Frames strip scrolls sideways by swipe or drag; no scrollbar track under the stills. */
 .reel-strip { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
