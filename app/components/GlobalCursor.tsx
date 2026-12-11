@@ -50,11 +50,11 @@ export default function GlobalCursor() {
       transition={{ type: "spring", stiffness: 700, damping: 50, mass: 0.1 }}
     >
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <line x1="12" y1="0" x2="12" y2="9" stroke="#c97d2e" strokeWidth="0.75" />
-        <line x1="12" y1="15" x2="12" y2="24" stroke="#c97d2e" strokeWidth="0.75" />
-        <line x1="0" y1="12" x2="9" y2="12" stroke="#c97d2e" strokeWidth="0.75" />
-        <line x1="15" y1="12" x2="24" y2="12" stroke="#c97d2e" strokeWidth="0.75" />
-        <circle cx="12" cy="12" r="1.5" stroke="#c97d2e" strokeWidth="0.75" fill="none" />
+        <line x1="12" y1="0" x2="12" y2="9" stroke="#b39892" strokeWidth="0.75" />
+        <line x1="12" y1="15" x2="12" y2="24" stroke="#b39892" strokeWidth="0.75" />
+        <line x1="0" y1="12" x2="9" y2="12" stroke="#b39892" strokeWidth="0.75" />
+        <line x1="15" y1="12" x2="24" y2="12" stroke="#b39892" strokeWidth="0.75" />
+        <circle cx="12" cy="12" r="1.5" stroke="#b39892" strokeWidth="0.75" fill="none" />
       </svg>
     </motion.div>
   );

@@ -34,3 +34,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local working files (Dec 2026 update)
+/_source/
+Start Localhost.command
+/public/_review/
+/Claude outputs/
+
+# internal review board and working notes, not for the live site
+/app/review/
+HIDE-UPDATE-MATERIALS.md

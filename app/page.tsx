@@ -2,21 +2,40 @@ import Navbar from "@/app/components/Navbar";
 import SideNav from "@/app/components/SideNav";
 import Hero from "@/app/components/Hero";
 import Premise from "@/app/components/Premise";
-import BTSGallery from "@/app/components/BTSGallery";
 import Cast from "@/app/components/Cast";
-import Team from "@/app/components/Team";
+import Reel from "@/app/components/Reel";
+import Festivals from "@/app/components/Festivals";
+import Statement from "@/app/components/Statement";
+import BTSGallery from "@/app/components/BTSGallery";
+import Credits from "@/app/components/Credits";
 import Footer from "@/app/components/Footer";
+import fs from "fs";
+import path from "path";
+
+// The poster appears in the Premise as soon as an image is dropped into public/poster/ (first file by name).
+function findPoster(): string | null {
+  try {
+    const dir = path.join(process.cwd(), "public", "poster");
+    const file = fs.readdirSync(dir).filter((n) => /\.(jpe?g|png|webp|avif)$/i.test(n)).sort()[0];
+    return file ? `/poster/${encodeURIComponent(file)}` : null;
+  } catch {
+    return null;
+  }
+}
 
 export default function Home() {
   return (
-    <main className="w-full bg-black text-pale-cream overflow-x-hidden">
+    <main className="w-full bg-plum text-cream overflow-x-clip">
       <Navbar />
       <SideNav />
       <Hero />
-      <Premise />
+      <Premise poster={findPoster()} />
       <Cast />
-      <Team />
+      <Reel />
+      <Festivals />
+      <Statement />
       <BTSGallery />
+      <Credits />
       <Footer />
     </main>
   );

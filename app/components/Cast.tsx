@@ -2,71 +2,84 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { fadeUpVariant, fadeInVariant, staggerContainer } from "@/app/lib/animations";
+import { useState } from "react";
 import { CAST } from "@/app/lib/cast-data";
 
+/*
+ * SECTION 3 — The Cast
+ * A large list of names. Hover or focus a name and it comes forward while the others recede.
+ * Rows link to the actor pages. Phones and tablets show the character's frame at the end of the row.
+ * (Dec 11: the cursor-following photos on desktop were removed at Adam's request.)
+ */
+
+type Row = { key: string; actor: string; character: string; frame: string; href?: string };
+
+const ROWS: Row[] = [
+  ...CAST.map((c) => ({ key: c.slug, actor: c.actor, character: c.character, frame: c.frame, href: `/cast/${c.slug}` })),
+  // From the end credits; no headshot or bio yet, so no page.
+  { key: "jonah-kim", actor: "Jonah Kim", character: "Waiter", frame: "/cast-frames/waiter.jpg" },
+];
+
 export default function Cast() {
+  const [active, setActive] = useState<number | null>(null);
+
   return (
-    <section id="cast" className="w-full bg-black py-20 md:py-28">
-      <div className="max-w-6xl mx-auto px-6 md:px-12">
+    <section id="cast" className="leather-ground relative w-full bg-plum text-cream py-24 md:py-36 overflow-hidden">
+      <div className="px-6 md:px-12 flex items-center gap-5 mb-14 md:mb-20">
+        <span className="font-body text-[11px] tracking-[0.3em] text-cream/60">02</span>
+        <span className="h-px w-12 bg-cream/25" aria-hidden="true" />
+        <h2 className="font-body text-[11px] tracking-[0.3em] uppercase text-cream/70">The Cast</h2>
+      </div>
 
-        {/* Header */}
-        <motion.div
-          variants={fadeInVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="flex items-center gap-6 mb-14 md:mb-16"
-        >
-          <p className="section-label">Cast</p>
-          <div className="flex-1 h-px bg-ember-gold/15" />
-        </motion.div>
-
-        {/* Cast grid */}
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-6 md:gap-x-8 md:gap-y-14"
-        >
-          {CAST.map(({ slug, character, actor, photo }) => (
-            <motion.div
-              key={character}
-              variants={fadeUpVariant}
-            >
-              <Link
-                href={`/cast/${slug}`}
-                className="group flex flex-col gap-3 cursor-pointer"
+      <div className="px-6 md:px-12">
+        <ul className="border-t border-cream/12" onPointerLeave={() => setActive(null)}>
+          {ROWS.map((r, i) => {
+            const on = active === i;
+            const dim = active !== null && !on;
+            const inner = (
+              <div className="flex items-center gap-4 md:gap-10 py-4 md:py-6">
+                <span className={`hidden lg:block w-44 shrink-0 font-body text-[11px] tracking-[0.28em] uppercase transition-colors duration-300 ${on ? "text-rose" : "text-cream/45"}`}>
+                  {r.character}
+                </span>
+                <span className="flex-1 min-w-0">
+                  <span className="lg:hidden block font-body text-[10px] tracking-[0.28em] uppercase text-cream/50 mb-1">{r.character}</span>
+                  <span
+                    className={`block font-display font-light leading-[0.95] transition-[color,transform] duration-500 ${dim ? "text-cream/30" : "text-cream"} ${on ? "lg:translate-x-3" : ""}`}
+                    style={{ fontSize: "clamp(2.1rem, 6vw, 6.6rem)" }}
+                  >
+                    {r.actor}
+                  </span>
+                </span>
+                {/* Phones and tablets: the frame sits at the end of the row */}
+                <span className="lg:hidden relative w-24 md:w-40 shrink-0 overflow-hidden" style={{ aspectRatio: "3 / 2" }}>
+                  <Image src={r.frame} alt="" fill sizes="(max-width: 768px) 96px, 160px" className="object-cover" />
+                </span>
+                {r.href && (
+                  <span aria-hidden="true" className={`hidden lg:block font-body text-[11px] tracking-[0.28em] uppercase transition-opacity duration-300 ${on ? "opacity-100 text-cream/70" : "opacity-0"}`}>
+                    View &rarr;
+                  </span>
+                )}
+              </div>
+            );
+            return (
+              <li
+                key={r.key}
+                className="border-b border-cream/12"
+                onPointerEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                onBlur={() => setActive(null)}
               >
-                {/* Headshot */}
-                <div className="relative w-full overflow-hidden" style={{ aspectRatio: "3/4" }}>
-                  <Image
-                    src={photo}
-                    alt={actor}
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
-                    className="object-cover object-top [filter:grayscale(30%)_sepia(15%)_brightness(0.80)_contrast(1.05)] group-hover:[filter:grayscale(10%)_sepia(8%)_brightness(0.92)_contrast(1.02)] transition-[filter] duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 pointer-events-none" />
-                  <div className="absolute inset-0 bg-ember-gold/0 group-hover:bg-ember-gold/[0.04] transition-colors duration-700 pointer-events-none" />
-                </div>
-
-                {/* Labels */}
-                <div className="flex flex-col gap-1 pt-1">
-                  <span className="font-body text-[10px] tracking-[0.22em] uppercase text-pale-cream/30">
-                    {character}
-                  </span>
-                  <span className="font-display text-xl md:text-2xl font-light text-pale-cream/80 group-hover:text-pale-cream/95 transition-colors duration-300">
-                    {actor}
-                  </span>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
-
+                {r.href ? (
+                  <Link href={r.href} className="block focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-cream/70" aria-label={`${r.actor} as ${r.character}`}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <div aria-label={`${r.actor} as ${r.character}`}>{inner}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

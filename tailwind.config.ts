@@ -10,15 +10,27 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        black: "#0a0a0a",
-        "deep-charcoal": "#111111",
-        "warm-dark": "#1a1209",
-        "blood-amber": "#8b3a0f",
-        "ember-gold": "#c97d2e",
-        "pale-cream": "#e8dcc8",
-        "fog-white": "#f0ece4",
-        "red-dusk": "#6b1a1a",
-        "muted-bronze": "#5c3d1e",
+        // Film palette (sampled from the 31 stills and the title card, Dec 2026).
+        // Old names kept so existing classes keep working; values now point at the film.
+        black: "#100d0d",            // plum black
+        "deep-charcoal": "#20191a",  // shadow
+        "warm-dark": "#2b2120",      // cabin brown
+        "blood-amber": "#4c1f1f",    // oxblood
+        "ember-gold": "#b39892",     // accent: lifted flesh/mauve, readable on dark (replaces gold)
+        "pale-cream": "#fef2ed",     // title cream
+        "fog-white": "#fef2ed",
+        "red-dusk": "#3b1517",       // deep oxblood ground
+        "muted-bronze": "#564744",   // mauve brown
+        plum: "#100d0d",
+        shadow: "#20191a",
+        cabin: "#2b2120",
+        mauve: "#564744",
+        daylight: "#887772",
+        oxblood: "#4c1f1f",
+        blood: "#3b1517",
+        flesh: "#53292c",
+        rose: "#b39892",
+        cream: "#fef2ed",
       },
       fontFamily: {
         display: ["var(--font-cormorant)", "serif"],

@@ -3,15 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --black: #0a0a0a;
-  --deep-charcoal: #111111;
-  --warm-dark: #1a1209;
-  --blood-amber: #8b3a0f;
-  --ember-gold: #c97d2e;
-  --pale-cream: #e8dcc8;
-  --fog-white: #f0ece4;
-  --red-dusk: #6b1a1a;
-  --muted-bronze: #5c3d1e;
+  /* Film palette — see tailwind.config.ts */
+  --black: #100d0d;
+  --deep-charcoal: #20191a;
+  --warm-dark: #2b2120;
+  --blood-amber: #4c1f1f;
+  --ember-gold: #b39892;
+  --pale-cream: #fef2ed;
+  --fog-white: #fef2ed;
+  --red-dusk: #3b1517;
+  --muted-bronze: #564744;
 
   /* Strong easing curves */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -78,8 +79,8 @@ body {
 
 /* Text selection */
 ::selection {
-  background: var(--blood-amber);
-  color: var(--fog-white);
+  background: #4c1f1f;
+  color: #fef2ed;
 }
 
 /* Section label */
@@ -131,3 +132,26 @@ button:active {
     display: none;
   }
 }
+
+/* Faint pebbled leather behind every section but the hero, blended into each section's colour, in patches that fade into one another.
+   One seamless 1024px tile; each section starts at a different spot so the patches never line up. */
+.leather-ground {
+  background-image: url("/texture/leather-patches.webp");
+  background-size: 1024px 1024px;
+  background-repeat: repeat;
+  background-position: var(--lp, 0 0);
+  /* The tile is neutral grey; soft-light mixes it into each section's own colour so it reads as dyed hide. */
+  background-blend-mode: soft-light;
+}
+#premise { --lp: 310px -140px; }
+#cast { --lp: -420px 380px; }
+#frames { --lp: 150px 520px; }
+#festivals { --lp: -700px -60px; }
+#statement { --lp: 520px 260px; }
+#bts { --lp: -230px -470px; }
+#credits { --lp: 640px 90px; }
+#contact { --lp: -90px 700px; }
+
+/* The Frames strip scrolls sideways by swipe or drag; no scrollbar track under the stills. */
+.reel-strip { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.reel-strip::-webkit-scrollbar { display: none; }

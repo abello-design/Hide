@@ -7,11 +7,11 @@ import { mobileNavVariant, mobileNavLinkVariant } from "@/app/lib/animations";
 import { CAST } from "@/app/lib/cast-data";
 
 const NAV_LINKS = [
-  { label: "Premise", href: "#premise" },
-  { label: "Cast",    href: "#cast" },
-  { label: "Team",    href: "#team" },
-  { label: "BTS",     href: "#bts" },
-  { label: "Contact", href: "#contact" },
+  { label: "Premise",   href: "#premise" },
+  { label: "Cast",      href: "#cast" },
+  { label: "Frames",    href: "#frames" },
+  { label: "Festivals", href: "#festivals" },
+  { label: "Credits",   href: "#credits" },
 ];
 
 const easeOut = [0.23, 1, 0.32, 1] as const;
@@ -37,6 +37,7 @@ export default function Navbar() {
     setCastOpen(false);
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth" });
+    else window.location.href = "/" + href; // on an actor page: go home to that section
   };
 
   return (
@@ -47,14 +48,15 @@ export default function Navbar() {
         transition={{ duration: 0.8, delay: 1.9, ease: easeOut }}
         className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-5 transition-all duration-500 ${
           scrolled
-            ? "bg-black/85 backdrop-blur-md border-b border-ember-gold/15"
+            ? "bg-plum/80 backdrop-blur-md border-b border-cream/10"
             : "bg-transparent"
         }`}
       >
         {/* Logo */}
         <a
-          href="#"
+          href="/"
           onClick={(e) => {
+            if (window.location.pathname !== "/") return; // let the link go home
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}

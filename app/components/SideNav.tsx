@@ -7,9 +7,11 @@ const SECTIONS = [
   { id: "hero",       label: "Home" },
   { id: "premise",    label: "Premise" },
   { id: "cast",       label: "Cast" },
-  { id: "team",       label: "Team" },
-  { id: "bts",        label: "BTS" },
-  { id: "contact",    label: "Contact" },
+  { id: "frames",     label: "Frames" },
+  { id: "festivals",  label: "Festivals" },
+  { id: "statement",  label: "Statement" },
+  { id: "bts",        label: "Behind the Scenes" },
+  { id: "credits",    label: "Credits" },
 ];
 
 const easeOut = [0.23, 1, 0.32, 1] as const;
@@ -90,8 +92,8 @@ export default function SideNav() {
                         backgroundColor: isActive
                           ? "transparent"
                           : isHovered
-                          ? "rgba(201,125,46,0.5)"
-                          : "rgba(232,220,200,0.18)",
+                          ? "rgba(179,152,146,0.6)"
+                          : "rgba(254,242,237,0.22)",
                       }}
                     />
                   </div>
@@ -108,8 +110,8 @@ export default function SideNav() {
                         className="absolute left-6 font-body text-[9px] tracking-[0.28em] uppercase whitespace-nowrap"
                         style={{
                           color: isActive
-                            ? "rgba(201,125,46,0.8)"
-                            : "rgba(232,220,200,0.35)",
+                            ? "rgba(254,242,237,0.85)"
+                            : "rgba(254,242,237,0.5)",
                         }}
                       >
                         {label}

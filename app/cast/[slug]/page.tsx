@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Navbar from "@/app/components/Navbar";
+import ActorCompare from "@/app/components/ActorCompare";
 import { CAST } from "@/app/lib/cast-data";
 
 export function generateStaticParams() {
@@ -12,74 +12,54 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const member = CAST.find((m) => m.slug === params.slug);
   if (!member) return {};
-  return { title: `${member.actor} — HIDE` };
+  return { title: `${member.actor} as ${member.character} — HIDE` };
 }
 
 export default function ActorPage({ params }: { params: { slug: string } }) {
-  const member = CAST.find((m) => m.slug === params.slug);
-  if (!member) notFound();
+  const i = CAST.findIndex((m) => m.slug === params.slug);
+  if (i < 0) notFound();
+  const member = CAST[i];
+  const next = CAST[(i + 1) % CAST.length];
 
   return (
-    <main className="min-h-screen bg-black text-pale-cream overflow-x-hidden">
+    <main className="leather-ground min-h-screen bg-plum text-cream overflow-x-hidden">
       <Navbar />
 
-      <div className="max-w-6xl mx-auto px-6 md:px-12 pt-28 md:pt-36 pb-24">
-
-        {/* Back */}
+      <div className="px-6 md:px-12 pt-28 md:pt-36 pb-20">
         <Link
           href="/#cast"
-          className="inline-flex items-center gap-2 font-body text-[10px] tracking-[0.28em] uppercase text-pale-cream/35 hover:text-ember-gold transition-colors duration-200 mb-12"
+          className="inline-flex items-center gap-3 font-body text-[11px] tracking-[0.28em] uppercase text-cream/60 hover:text-cream transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-cream"
         >
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" strokeWidth="0.75" stroke="currentColor">
-            <path d="M9 2L4 7l5 5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          Cast
+          &larr; The Cast
         </Link>
 
-        {/* Actor name — page title */}
-        <h1 className="font-display text-5xl md:text-7xl font-light tracking-[0.08em] text-pale-cream/90 mb-14 md:mb-20">
-          {member.actor}
-        </h1>
-
-        {/* Two-column layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start">
-
-          {/* Left — headshot card */}
-          <div className="flex flex-col gap-4">
-            <div
-              className="relative w-full overflow-hidden"
-              style={{ aspectRatio: "3/4" }}
-            >
-              <Image
-                src={member.photo}
-                alt={member.actor}
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover object-top [filter:grayscale(25%)_sepia(12%)_brightness(0.82)_contrast(1.05)]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 pointer-events-none" />
-            </div>
-
-            <span className="font-body text-[10px] tracking-[0.22em] uppercase text-pale-cream/30 pt-1">
-              {member.character}
-            </span>
+        <div className="mt-10 md:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-6 xl:col-span-5">
+            <ActorCompare actor={member.actor} character={member.character} photo={`/cast-compare/${member.slug}-actor.jpg`} frame={`/cast-compare/${member.slug}-frame.jpg`} />
           </div>
 
-          {/* Right — bio */}
-          <div className="md:pt-2">
+          <div className="lg:col-span-6 xl:col-span-7 lg:pt-4">
+            <p className="font-body text-[11px] tracking-[0.3em] uppercase text-rose">{member.character}</p>
+            <h1 className="mt-4 font-display font-light leading-[0.92]" style={{ fontSize: "clamp(3.2rem, 7.5vw, 8rem)" }}>
+              {member.actor}
+            </h1>
             {member.bio && (
-              <div className="flex flex-col gap-6">
-                <div className="w-8 h-px bg-ember-gold/30" />
-                <p className="font-body text-[15px] leading-[1.85] text-pale-cream/60 tracking-wide">
-                  {member.bio}
-                </p>
-              </div>
+              <p className="mt-10 max-w-xl font-body text-[15px] leading-[1.85] text-cream/75">{member.bio}</p>
             )}
           </div>
-
         </div>
       </div>
+
+      <Link
+        href={`/cast/${next.slug}`}
+        className="group block border-t border-cream/12 px-6 md:px-12 py-12 md:py-16 hover:bg-oxblood transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-4 focus-visible:outline-cream"
+      >
+        <span className="block font-body text-[11px] tracking-[0.3em] uppercase text-cream/55">Next &middot; {next.character}</span>
+        <span className="mt-3 flex items-baseline justify-between gap-6 font-display font-light leading-none" style={{ fontSize: "clamp(2.4rem, 6vw, 6rem)" }}>
+          {next.actor}
+          <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-3">&rarr;</span>
+        </span>
+      </Link>
     </main>
   );
 }
