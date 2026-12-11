@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { sectionTop } from "./SectionFX";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { mobileNavVariant, mobileNavLinkVariant } from "@/app/lib/animations";
@@ -35,8 +36,8 @@ export default function Navbar() {
   const handleLinkClick = (href: string) => {
     setMenuOpen(false);
     setCastOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    const el = document.querySelector<HTMLElement>(href);
+    if (el) window.scrollTo({ top: sectionTop(el), behavior: "smooth" });
     else window.location.href = "/" + href; // on an actor page: go home to that section
   };
 

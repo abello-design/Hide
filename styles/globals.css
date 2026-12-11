@@ -146,3 +146,14 @@ button:active {
 /* The Frames strip scrolls sideways by swipe or drag; no scrollbar track under the stills. */
 .reel-strip { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .reel-strip::-webkit-scrollbar { display: none; }
+
+/* Section transitions (SectionFX): a black layer each section can be dimmed with while the next one comes over it. */
+.fx-sec::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--dim, 0);
+  pointer-events: none;
+  z-index: 70;
+}

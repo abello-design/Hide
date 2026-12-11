@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { sectionTop } from "./SectionFX";
 import { motion, AnimatePresence } from "framer-motion";
 
 const SECTIONS = [
@@ -27,26 +28,28 @@ export default function SideNav() {
   }, []);
 
   useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-
-    SECTIONS.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-
-      const obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActive(id); },
-        { rootMargin: "-35% 0px -35% 0px", threshold: 0 }
-      );
-      obs.observe(el);
-      observers.push(obs);
-    });
-
-    return () => observers.forEach((o) => o.disconnect());
+    // Sections stack over one another, so the active one is the last whose top has passed mid-screen.
+    let raf = 0;
+    const pick = () => {
+      const mid = window.scrollY + window.innerHeight * 0.5;
+      let current = SECTIONS[0].id;
+      for (const { id } of SECTIONS) {
+        const el = document.getElementById(id);
+        if (el && sectionTop(el) <= mid) current = id;
+      }
+      setActive(current);
+    };
+    const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(pick); };
+    pick();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, []);
 
   const scrollTo = (id: string) => {
     if (id === "hero") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: sectionTop(el), behavior: "smooth" });
   };
 
   return (

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { lightboxVariant, lightboxImageVariant } from "@/app/lib/animations";
@@ -53,7 +54,12 @@ export default function Lightbox({
     };
   }, [isOpen]);
 
-  return (
+  // Rendered at page level so a moving or scaled section can never trap the overlay inside itself.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && currentIndex !== null && (
         <motion.div
@@ -128,6 +134,7 @@ export default function Lightbox({
           <div className="absolute bottom-0 left-0 right-0 h-px bg-ember-gold/15" />
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
