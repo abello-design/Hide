@@ -13,7 +13,7 @@ export default function Footer() {
   const reduced = useReducedMotion();
   return (
     <footer id="contact" className="leather-ground relative w-full bg-plum text-cream overflow-hidden">
-      <div className="px-6 md:px-12 pt-20 md:pt-28 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+      <div className="relative z-10 px-6 md:px-12 pt-20 md:pt-28 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
         <div>
           <p className="font-body text-[11px] tracking-[0.3em] uppercase text-cream/55">A film by Alexander Bello</p>
           <ul className="mt-5 flex gap-8">
@@ -39,7 +39,7 @@ export default function Footer() {
       </div>
 
       {/* Anchor Digital credit (agency standard): copyright left, credit right; stacked and centered on phones. */}
-      <div className="px-6 md:px-12 mt-14 md:mt-16 pt-6 border-t border-cream/10 flex flex-col items-center text-center gap-3 sm:flex-row sm:justify-between sm:text-left">
+      <div className="relative z-10 px-6 md:px-12 mt-14 md:mt-16 pt-6 border-t border-cream/10 flex flex-col items-center text-center gap-3 sm:flex-row sm:justify-between sm:text-left">
         <p className="footer-copyright font-body text-[12px] tracking-[0.08em] text-cream/70">&copy; 2026 Alexander Bello. All rights reserved.</p>
         <a
           className="footer-credit inline-flex items-center gap-2 font-body text-[11px] tracking-[0.08em] text-cream opacity-[0.65] hover:opacity-100 transition-opacity duration-200 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-cream"

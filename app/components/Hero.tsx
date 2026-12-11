@@ -22,8 +22,11 @@ const GROUND = "#3b1517"; // must match the Premise ground
 // Scroll story while the opener is pinned (p = 0..1 of the pinned stretch): the tear opens all the way and stays open.
 const smooth = (t: number) => t * t * (3 - 2 * t);
 function splitAt(p: number) {
-  return p < 0.8 ? smooth(p / 0.8) : 1;
+  return p < 0.6 ? smooth(p / 0.6) : 1;
 }
+// After the flesh has settled into the Premise red, the whole opener fades away and the Premise
+// (already sitting underneath, see Premise's negative top margin) fades in in its place.
+const fadeAt = (p: number) => smooth(Math.min(1, Math.max(0, (p - 0.7) / 0.3)));
 // The credit fades in once the gap is wide enough for it (phones need a wider gap).
 const cardStart = () => (window.innerWidth < 768 ? 0.4 : 0.26);
 
@@ -161,6 +164,7 @@ function loadImg(src: string) {
 export default function Hero() {
   const wrapRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -176,16 +180,22 @@ export default function Hero() {
       const card = Math.min(1, Math.max(0, (v - cardStart()) / 0.16));
       wrap.style.setProperty("--card", card.toFixed(3));
     };
-    const scrollSplit = () => {
+    const progress = () => {
       const r = wrap.getBoundingClientRect();
       const travel = Math.max(1, r.height - window.innerHeight);
-      return splitAt(Math.min(1, Math.max(0, -r.top / travel)));
+      return Math.min(1, Math.max(0, -r.top / travel));
+    };
+    const scrollSplit = () => splitAt(progress());
+    const setFade = () => {
+      const f = reduced ? 0 : fadeAt(progress());
+      wrap.style.setProperty("--fade", f.toFixed(3));
+      if (stageRef.current) stageRef.current.style.pointerEvents = f > 0.98 ? "none" : "";
     };
 
     const gl = canvas.getContext("webgl2", { antialias: false, premultipliedAlpha: false });
     if (!gl) {
       // poster stays; still split the title on scroll
-      const onScroll = () => setSplitVar(reduced ? 0 : scrollSplit());
+      const onScroll = () => { setSplitVar(reduced ? 0 : scrollSplit()); setFade(); };
       window.addEventListener("scroll", onScroll, { passive: true });
       return () => window.removeEventListener("scroll", onScroll);
     }
@@ -298,6 +308,7 @@ export default function Hero() {
       split += (f - split) * 0.2;
       if (Math.abs(f - split) < 0.0005) split = f;
       setSplitVar(split);
+      setFade();
       draw(now - t0);
       raf = requestAnimationFrame(frame);
     }
@@ -352,8 +363,8 @@ export default function Hero() {
   });
 
   return (
-    <section id="hero" ref={wrapRef} className="relative w-full h-[240svh] motion-reduce:h-auto bg-[#2a1913] select-none">
-      <div className="sticky top-0 w-full h-[100svh] min-h-[560px] overflow-hidden">
+    <section id="hero" ref={wrapRef} className="relative w-full h-[240svh] motion-reduce:h-auto select-none pointer-events-none">
+      <div ref={stageRef} className="sticky top-0 w-full h-[100svh] min-h-[560px] overflow-hidden bg-[#2a1913] pointer-events-auto" style={{ opacity: "calc(1 - var(--fade, 0))" }}>
       <picture>
         <source media="(orientation: portrait)" srcSet={POSTER_TALL} />
         <img
@@ -391,7 +402,8 @@ export default function Hero() {
         className="absolute inset-0 flex items-center justify-center pointer-events-none px-6"
         style={{
           clipPath: "inset(0 calc(50% - var(--split, 0) * 62vw + 0.5vw))",
-          opacity: "var(--card, 0)",
+          // the credit clears out early in the fade, so it never sits on top of the Premise headline
+          opacity: "calc(var(--card, 0) * (1 - var(--fade, 0) * 2.5))",
         }}
       >
         <p className="text-center text-[#fef2ed]" style={{ textShadow: "0 2px 18px rgba(28,6,8,0.75), 0 1px 2px rgba(28,6,8,0.6)" }}>

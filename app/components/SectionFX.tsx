@@ -39,9 +39,14 @@ const EFFECTS: Record<string, FX> = {
   hero: { stick: false },
   premise: {
     stick: true,
+    // Until it reaches its place, hold it at the top of the screen: it fades in through the opener
+    // where it sits instead of rising into view.
+    enter: ({ el, e, vh }) => {
+      el.style.setProperty("--ty", `${(-(1 - e) * vh).toFixed(1)}px`);
+    },
     covered: ({ el, e }) => {
       const k = ease(e, 1);
-      el.style.transform = k > 0.001 ? `scale(${1 - 0.06 * k})` : "";
+      el.style.setProperty("--sc", (1 - 0.06 * k).toFixed(4));
       el.style.transformOrigin = "50% 100%";
       dim(el, 0.6 * k);
     },
@@ -136,14 +141,16 @@ export default function SectionFX() {
       }
       let acc = flow[0] ? flow[0].offsetTop : 0;
       tops = flow.map((el, i) => {
-        const top = acc;
-        acc += el.offsetHeight;
+        const top = i === 0 ? acc : acc + (parseFloat(getComputedStyle(el).marginTop) || 0);
+        acc = top + el.offsetHeight;
         el.dataset.top = String(Math.round(top));
         el.style.setProperty("--lp-y", `${-Math.round(top)}px`);
         if (!reduced) {
           el.classList.add("fx-sec");
-          el.style.zIndex = String(i + 1);
+          // the opener stays above the Premise, which sits under its last screen and fades in through it
+          el.style.zIndex = el.id === "hero" ? String(flow.length + 2) : String(i + 1);
           const fx = EFFECTS[el.id];
+          if (el.id === "premise") el.style.transform = "translateY(var(--ty, 0px)) scale(var(--sc, 1))";
           if (fx?.stick) {
             el.style.position = "sticky";
             el.style.top = `${Math.min(0, vh - el.offsetHeight)}px`;

@@ -11,6 +11,8 @@ import Lightbox from "./Lightbox";
  * Pull either side away and the thing between them shows in the gap. Let go and they collide.
  * Left alone, they strain apart on their own. The full logline is also set plainly below.
  * Copy is the client's own logline, unchanged.
+ * The negative top margin tucks it under the opener's last screen. While the opener fades away, SectionFX
+ * holds the Premise still at the top of the screen, so it fades in where it sits rather than rising.
  */
 
 const LOGLINE =
@@ -136,7 +138,7 @@ export default function Premise({ poster = null }: { poster?: string | null }) {
     <section
       id="premise"
       ref={sectionRef}
-      className="leather-ground relative w-full overflow-hidden py-24 md:py-36"
+      className="leather-ground relative w-full overflow-hidden py-24 md:py-36 -mt-[100svh] motion-reduce:mt-0"
       style={{ backgroundColor: GROUND, color: CREAM }}
     >
       <div className="px-6 md:px-12 flex items-center gap-5 mb-16 md:mb-24">
