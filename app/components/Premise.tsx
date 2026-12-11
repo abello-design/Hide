@@ -141,7 +141,7 @@ export default function Premise({ poster = null }: { poster?: string | null }) {
       className="leather-ground relative w-full overflow-hidden py-24 md:py-36 -mt-[100svh] motion-reduce:mt-0"
       style={{ backgroundColor: GROUND, color: CREAM }}
     >
-      <div className="px-6 md:px-12 flex items-center gap-5 mb-16 md:mb-24">
+      <div data-reveal="" className="px-6 md:px-12 flex items-center gap-5 mb-16 md:mb-24">
         <span className="font-body text-[11px] tracking-[0.3em] text-[#fef2ed]/60">01</span>
         <span className="h-px w-12 bg-[#fef2ed]/25" aria-hidden="true" />
         <h2 className="font-body text-[11px] tracking-[0.3em] uppercase text-[#fef2ed]/70">The Premise</h2>

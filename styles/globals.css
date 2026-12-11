@@ -157,3 +157,19 @@ button:active {
   pointer-events: none;
   z-index: 70;
 }
+
+/* Content reveals (Reveals.tsx). One expo ease for every arrival on the site. */
+:root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-inout: cubic-bezier(0.76, 0, 0.24, 1); }
+.fx-on [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition: opacity 1.1s var(--ease-out) var(--rd, 0s), transform 1.4s var(--ease-out) var(--rd, 0s);
+}
+.fx-on [data-reveal].in { opacity: 1; transform: none; }
+.fx-on [data-reveal="clip"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.5s var(--ease-inout) var(--rd, 0s);
+}
+.fx-on [data-reveal="clip"].in { clip-path: inset(0 0 0 0); }

@@ -41,7 +41,7 @@ export default function Festivals() {
 
   return (
     <section id="festivals" className="leather-ground relative w-full bg-shadow text-cream py-24 md:py-36 overflow-hidden">
-      <div className="px-6 md:px-12 flex items-center gap-5 mb-14 md:mb-20">
+      <div data-reveal="" className="px-6 md:px-12 flex items-center gap-5 mb-14 md:mb-20">
         <span className="font-body text-[11px] tracking-[0.3em] text-cream/60">04</span>
         <span className="h-px w-12 bg-cream/25" aria-hidden="true" />
         <h2 className="font-body text-[11px] tracking-[0.3em] uppercase text-cream/70">Festivals</h2>
@@ -54,8 +54,8 @@ export default function Festivals() {
 
         {phase === "before" && (
           <div className="grid grid-cols-4 gap-2 md:gap-6 max-w-6xl" role="timer" aria-live="off">
-            {(units ?? [["Days", null], ["Hours", null], ["Minutes", null], ["Seconds", null]]).map(([label, v]) => (
-              <div key={label} className="border-t border-cream/20 pt-3 md:pt-5">
+            {(units ?? [["Days", null], ["Hours", null], ["Minutes", null], ["Seconds", null]]).map(([label, v], ci) => (
+              <div key={label} data-reveal="" style={{ ["--rd" as string]: `${0.09 * ci}s` }} className="border-t border-cream/20 pt-3 md:pt-5">
                 <span className="block font-display font-light leading-none tabular-nums" style={{ fontSize: "clamp(3rem, 11vw, 11rem)" }}>
                   {v === null ? "--" : label === "Days" ? String(v) : p2(v as number)}
                 </span>
@@ -71,8 +71,8 @@ export default function Festivals() {
         )}
 
         <ul className="mt-20 md:mt-28 border-t border-cream/15">
-          {FESTIVALS.map((f) => (
-            <li key={f.name} className="group relative border-b border-cream/15 overflow-hidden">
+          {FESTIVALS.map((f, fi) => (
+            <li key={f.name} data-reveal="" style={{ ["--rd" as string]: `${0.1 * fi}s` }} className="group relative border-b border-cream/15 overflow-hidden">
               {/* fill wipes in from the left on hover */}
               <span aria-hidden="true" className="absolute inset-0 bg-oxblood origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none" />
               <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-1 lg:gap-6 py-5 md:py-7 lg:items-baseline">

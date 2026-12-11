@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { sectionTop } from "./SectionFX";
+import { glideTo } from "./SmoothScroll";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { mobileNavVariant, mobileNavLinkVariant } from "@/app/lib/animations";
@@ -37,7 +38,7 @@ export default function Navbar() {
     setMenuOpen(false);
     setCastOpen(false);
     const el = document.querySelector<HTMLElement>(href);
-    if (el) window.scrollTo({ top: sectionTop(el), behavior: "smooth" });
+    if (el) glideTo(sectionTop(el));
     else window.location.href = "/" + href; // on an actor page: go home to that section
   };
 

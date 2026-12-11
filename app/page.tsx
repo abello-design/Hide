@@ -1,5 +1,7 @@
 import Navbar from "@/app/components/Navbar";
 import SectionFX from "@/app/components/SectionFX";
+import SmoothScroll from "@/app/components/SmoothScroll";
+import Reveals from "@/app/components/Reveals";
 import SideNav from "@/app/components/SideNav";
 import Hero from "@/app/components/Hero";
 import Premise from "@/app/components/Premise";
@@ -39,6 +41,8 @@ export default function Home() {
       <Credits />
       <Footer />
       <SectionFX />
+      <SmoothScroll />
+      <Reveals />
     </main>
   );
 }

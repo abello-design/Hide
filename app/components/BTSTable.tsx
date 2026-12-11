@@ -50,7 +50,7 @@ export default function BTSTable({ images }: { images: BtsImage[] }) {
 
   return (
     <section id="bts" className="leather-ground relative w-full bg-[#241b1a] text-cream py-24 md:py-32 overflow-hidden">
-      <div className="px-6 md:px-12 flex items-end justify-between gap-6 mb-10 md:mb-6">
+      <div data-reveal="" className="px-6 md:px-12 flex items-end justify-between gap-6 mb-10 md:mb-6">
         <div className="flex items-center gap-5">
           <span className="font-body text-[11px] tracking-[0.3em] text-cream/60">06</span>
           <span className="h-px w-12 bg-cream/25" aria-hidden="true" />

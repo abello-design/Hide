@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { sectionTop } from "./SectionFX";
+import { glideTo } from "./SmoothScroll";
 import { motion, AnimatePresence } from "framer-motion";
 
 const SECTIONS = [
@@ -47,9 +48,9 @@ export default function SideNav() {
   }, []);
 
   const scrollTo = (id: string) => {
-    if (id === "hero") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (id === "hero") { glideTo(0); return; }
     const el = document.getElementById(id);
-    if (el) window.scrollTo({ top: sectionTop(el), behavior: "smooth" });
+    if (el) glideTo(sectionTop(el));
   };
 
   return (

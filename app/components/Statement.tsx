@@ -52,7 +52,7 @@ export default function Statement() {
 
   return (
     <section id="statement" className="leather-ground relative w-full bg-oxblood text-cream py-24 md:py-36 overflow-hidden">
-      <div className="px-6 md:px-12 flex items-center gap-5 mb-14 md:mb-20">
+      <div data-reveal="" className="px-6 md:px-12 flex items-center gap-5 mb-14 md:mb-20">
         <span className="font-body text-[11px] tracking-[0.3em] text-cream/60">05</span>
         <span className="h-px w-12 bg-cream/25" aria-hidden="true" />
         <h2 className="font-body text-[11px] tracking-[0.3em] uppercase text-cream/70">Director&rsquo;s Statement</h2>
@@ -67,8 +67,8 @@ export default function Statement() {
           </div>
         </aside>
         <div className="lg:col-span-8 space-y-7">
-          {PARAGRAPHS.map((p) => (
-            <p key={p.slice(0, 24)} className="font-display font-light leading-snug text-cream/90" style={{ fontSize: "clamp(1.35rem, 2vw, 1.9rem)" }}>
+          {PARAGRAPHS.map((p, pi) => (
+            <p key={p.slice(0, 24)} data-reveal="" className="font-display font-light leading-snug text-cream/90" style={{ ["--rd" as string]: `${Math.min(pi, 3) * 0.08}s`, fontSize: "clamp(1.35rem, 2vw, 1.9rem)" }}>
               {p}
             </p>
           ))}

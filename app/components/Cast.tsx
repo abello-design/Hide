@@ -25,7 +25,7 @@ export default function Cast() {
 
   return (
     <section id="cast" className="leather-ground relative w-full bg-plum text-cream py-24 md:py-36 overflow-hidden">
-      <div className="px-6 md:px-12 flex items-center gap-5 mb-14 md:mb-20">
+      <div data-reveal="" className="px-6 md:px-12 flex items-center gap-5 mb-14 md:mb-20">
         <span className="font-body text-[11px] tracking-[0.3em] text-cream/60">02</span>
         <span className="h-px w-12 bg-cream/25" aria-hidden="true" />
         <h2 className="font-body text-[11px] tracking-[0.3em] uppercase text-cream/70">The Cast</h2>
@@ -64,6 +64,8 @@ export default function Cast() {
             return (
               <li
                 key={r.key}
+                data-reveal=""
+                style={{ ["--rd" as string]: `${0.08 * i}s` }}
                 className="border-b border-cream/12"
                 onPointerEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}

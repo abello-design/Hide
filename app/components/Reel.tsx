@@ -112,7 +112,7 @@ export default function Reel() {
 
   return (
     <section id="frames" className="leather-ground relative w-full bg-cabin text-cream py-24 md:py-36 overflow-hidden">
-      <div className="px-6 md:px-12 flex items-end justify-between gap-6 mb-8 md:mb-12">
+      <div data-reveal="" className="px-6 md:px-12 flex items-end justify-between gap-6 mb-8 md:mb-12">
         <div className="flex items-center gap-5">
           <span className="font-body text-[11px] tracking-[0.3em] text-cream/60">03</span>
           <span className="h-px w-12 bg-cream/25" aria-hidden="true" />
@@ -127,6 +127,7 @@ export default function Reel() {
 
       <div
         ref={stripRef}
+        data-reveal="clip"
         tabIndex={0}
         onKeyDown={onKey}
         role="region"

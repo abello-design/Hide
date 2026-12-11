@@ -66,7 +66,7 @@ export default function Credits() {
 
   return (
     <section id="credits" className="leather-ground relative w-full bg-[#0b0909] text-cream py-24 md:py-32 overflow-hidden">
-      <div className="px-6 md:px-12 flex items-center justify-between gap-6 mb-10">
+      <div data-reveal="" className="px-6 md:px-12 flex items-center justify-between gap-6 mb-10">
         <div className="flex items-center gap-5">
           <span className="font-body text-[11px] tracking-[0.3em] text-cream/60">07</span>
           <span className="h-px w-12 bg-cream/25" aria-hidden="true" />
@@ -90,6 +90,7 @@ export default function Credits() {
         className="relative mx-auto max-w-4xl h-[78vh] overflow-y-auto overscroll-contain px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden cursor-grab active:cursor-grabbing focus-visible:outline focus-visible:outline-1 focus-visible:outline-cream/40"
         style={{ maskImage: "linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%)" }}
         onWheel={touch}
+        data-native-scroll=""
         onKeyDown={touch}
         onTouchStart={touch}
         onPointerDown={(e) => {
