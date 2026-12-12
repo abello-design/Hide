@@ -35,6 +35,16 @@ type FX = { stick: boolean; enter?: (c: Ctx) => void; covered?: (c: Ctx) => void
 
 const dim = (el: HTMLElement, v: number) => el.style.setProperty("--dim", v.toFixed(3));
 
+/* A print set down on the table: comes in small, tilted and rounded, and settles flat. */
+const printLanding = ({ el, e }: Ctx) => {
+  const k = 1 - ease(e, 0.9);
+  if (k <= 0.001) { el.style.transform = ""; el.style.borderRadius = ""; el.style.boxShadow = ""; return; }
+  el.style.transformOrigin = "50% 0%";
+  el.style.transform = `translateY(${(4 * k).toFixed(2)}vh) scale(${(1 - 0.12 * k).toFixed(4)}) rotate(${(-2.2 * k).toFixed(3)}deg)`;
+  el.style.borderRadius = `${(22 * k).toFixed(1)}px`;
+  el.style.boxShadow = "0 30px 80px rgba(0,0,0,0.65)";
+};
+
 const EFFECTS: Record<string, FX> = {
   hero: { stick: false },
   premise: {
@@ -67,16 +77,13 @@ const EFFECTS: Record<string, FX> = {
   },
   festivals: {
     stick: true,
-    enter: ({ el, e }) => {
-      const k = ease(e, 0.85);
-      if (k >= 0.999) { el.style.clipPath = ""; return; }
-      const X = -30 + 160 * k; // leading edge, % of width at the top
-      el.style.clipPath = `polygon(0 0, ${X.toFixed(2)}% 0, ${(X - 30).toFixed(2)}% 100%, 0 100%)`;
-    },
+    enter: printLanding, // same entrance as the BTS table
     covered: ({ el, e }) => {
       const k = ease(e, 1);
-      el.style.transform = k > 0.001 ? `scale(${1 - 0.035 * k})` : "";
-      el.style.transformOrigin = "50% 100%";
+      if (k > 0.001) { // leave the transform to the entrance until the next section starts coming in
+        el.style.transform = `scale(${1 - 0.035 * k})`;
+        el.style.transformOrigin = "50% 100%";
+      }
       dim(el, 0.5 * k);
     },
   },
@@ -94,14 +101,7 @@ const EFFECTS: Record<string, FX> = {
   },
   bts: {
     stick: true,
-    enter: ({ el, e }) => {
-      const k = 1 - ease(e, 0.9);
-      if (k <= 0.001) { el.style.transform = ""; el.style.borderRadius = ""; el.style.boxShadow = ""; return; }
-      el.style.transformOrigin = "50% 0%";
-      el.style.transform = `translateY(${(4 * k).toFixed(2)}vh) scale(${(1 - 0.12 * k).toFixed(4)}) rotate(${(-2.2 * k).toFixed(3)}deg)`;
-      el.style.borderRadius = `${(22 * k).toFixed(1)}px`;
-      el.style.boxShadow = "0 30px 80px rgba(0,0,0,0.65)";
-    },
+    enter: printLanding,
     covered: ({ el, e }) => dim(el, ease(e, 0.7)), // all the way to black
   },
   team: {
