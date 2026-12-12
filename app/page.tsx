@@ -52,8 +52,8 @@ export default function Home() {
       <Festivals />
       <Statement />
       <BTSGallery />
-      <Credits />
       <TeamSection photos={findTeamPhotos()} />
+      <Credits />
       <Footer />
       <SectionFX />
       <SmoothScroll />

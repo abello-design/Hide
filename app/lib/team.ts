@@ -1,5 +1,5 @@
 /*
- * The Team section (after the Credits). Roles are from the end credits.
+ * The Team section (before the Credits). Roles are from the end credits.
  * Bios: as written in Alex's "Hide Info" doc ("wokr" typo in Alexander's fixed to "work").
  * Separate paragraphs with a blank line (\n\n).
  * Photos: drop a portrait into public/team/ named after the slug (alexander-bello.jpg, alexa-swinton.jpg,

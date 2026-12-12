@@ -104,19 +104,19 @@ const EFFECTS: Record<string, FX> = {
     },
     covered: ({ el, e }) => dim(el, ease(e, 0.7)), // all the way to black
   },
-  credits: {
-    stick: true,
-    enter: ({ el, e }) => {
-      const k = ease(clamp((e - 0.15) / 0.85), 1); // starts once BTS is mostly dark
-      el.style.opacity = k < 0.999 ? k.toFixed(3) : "";
-    },
-    covered: ({ el, e }) => dim(el, 0.55 * ease(e, 1)),
-  },
   team: {
-    stick: false,
+    stick: true,
     enter: ({ el, e }) => {
       const k = 1 - ease(e, 0.85);
       el.style.clipPath = k > 0.001 ? `inset(0 ${(50 * k).toFixed(2)}% 0 ${(50 * k).toFixed(2)}%)` : "";
+    },
+    covered: ({ el, e }) => dim(el, ease(e, 0.7)), // to black, so the credits fade in clean
+  },
+  credits: {
+    stick: false, // last section: lifts away to reveal the footer
+    enter: ({ el, e }) => {
+      const k = ease(clamp((e - 0.45) / 0.55), 1); // starts once the Team is nearly dark
+      el.style.opacity = k < 0.999 ? k.toFixed(3) : "";
     },
   },
   contact: { stick: false },

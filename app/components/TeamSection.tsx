@@ -2,7 +2,7 @@ import Image from "next/image";
 import { TEAM, type TeamMember } from "@/app/lib/team";
 
 /*
- * SECTION 7 — The Team (after the Credits)
+ * SECTION 6 — The Team (after the BTS table, before the Credits)
  * Alexander on the left: portrait above, bio below. Alexa and Saskia stacked on the right, each with
  * their bio. A portrait or bio that hasn't been supplied yet simply isn't shown (see app/lib/team.ts).
  */
@@ -16,7 +16,7 @@ export default function TeamSection({ photos }: { photos: Record<string, string>
   return (
     <section id="team" className="leather-ground relative w-full min-h-[100svh] flex flex-col justify-center bg-shadow text-cream py-24 md:py-32 overflow-hidden">
       <div data-reveal="" className="px-6 md:px-12 flex items-center gap-5 mb-14 md:mb-20">
-        <span className="font-body text-[11px] tracking-[0.3em] text-cream/60">07</span>
+        <span className="font-body text-[11px] tracking-[0.3em] text-cream/60">06</span>
         <span className="h-px w-12 bg-cream/25" aria-hidden="true" />
         <h2 className="font-body text-[11px] tracking-[0.3em] uppercase text-cream/70">The Team</h2>
       </div>
