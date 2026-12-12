@@ -8,47 +8,55 @@ import Lightbox from "./Lightbox";
 /*
  * SECTION 2 — The Premise
  * The logline, in full and in the client's own words, set as the section's headline, with the poster
- * beside it. (The split "clash" headline and its button were removed at the client's request.)
+ * beside it, over the raw flesh the opener tears open onto. (The split "clash" headline and its button
+ * were removed at the client's request.)
  * The negative top margin tucks it under the opener's last screen. While the opener fades away, SectionFX
  * holds the Premise still at the top of the screen, so it fades in where it sits rather than rising.
  */
 
 const LOGLINE =
   "A reclusive hunter clashes with her ambitious son over whether or not to capitalize on a tragic, coveted family heirloom.";
-const GROUND = "#3a2519"; // deep leather brown (was oxblood red; changed at the client's request)
+const GROUND = "#1c0c0c"; // shows only until the flesh image loads
+const FLESH = "/hero/flesh.jpg"; // the raw flesh from the film's title card, also seen through the opener's tear
 const CREAM = "#fef2ed";
 
 export default function Premise({ poster = null }: { poster?: string | null }) {
   return (
     <section
       id="premise"
-      className="leather-ground relative w-full min-h-[100svh] flex flex-col justify-center overflow-hidden py-24 md:py-32 -mt-[100svh] motion-reduce:mt-0"
+      className="relative w-full min-h-[100svh] flex flex-col justify-center overflow-hidden py-24 md:py-32 -mt-[100svh] motion-reduce:mt-0"
       style={{ backgroundColor: GROUND, color: CREAM }}
     >
-      <div data-reveal="" className="px-6 md:px-12 flex items-center gap-5 mb-12 md:mb-16">
-        <span className="font-body text-[11px] tracking-[0.3em] text-[#fef2ed]/60">01</span>
-        <span className="h-px w-12 bg-[#fef2ed]/25" aria-hidden="true" />
-        <h2 className="font-body text-[11px] tracking-[0.3em] uppercase text-[#fef2ed]/70">The Premise</h2>
-      </div>
+      {/* The flesh the hide tears open onto. It deepens as the words arrive, so they stay readable. */}
+      <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${FLESH})` }} />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#140707]" style={{ opacity: "calc(0.15 + 0.5 * var(--pf, 1))" }} />
 
-      <div className={`px-6 md:px-12 ${poster ? "grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center" : ""}`}>
-        <div className={poster ? "lg:col-span-7 lg:col-start-1" : "max-w-5xl"}>
-          <p
-            data-reveal=""
-            className="font-display font-light leading-[1.12] text-[#fef2ed]"
-            style={{ fontSize: "clamp(2rem, 4.2vw, 4.4rem)" }}
-          >
-            {LOGLINE}
-          </p>
-          <p data-reveal="" style={{ ["--rd" as string]: "0.12s" }} className="mt-10 md:mt-12 font-body text-[11px] tracking-[0.3em] uppercase text-[#fef2ed]/55">
-            Horror &middot; Drama
-          </p>
+      {/* Everything fades in over the flesh once the tear is open (SectionFX sets --pf; 1 without it). */}
+      <div className="relative" style={{ opacity: "var(--pf, 1)" }}>
+        <div className="px-6 md:px-12 flex items-center gap-5 mb-12 md:mb-16">
+          <span className="font-body text-[11px] tracking-[0.3em] text-[#fef2ed]/60">01</span>
+          <span className="h-px w-12 bg-[#fef2ed]/25" aria-hidden="true" />
+          <h2 className="font-body text-[11px] tracking-[0.3em] uppercase text-[#fef2ed]/70">The Premise</h2>
         </div>
-        {poster && (
-          <div data-reveal="" style={{ ["--rd" as string]: "0.18s" }} className="lg:col-span-4 lg:col-start-9 justify-self-start lg:justify-self-end">
-            <Poster src={poster} />
+
+        <div className={`px-6 md:px-12 ${poster ? "grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center" : ""}`}>
+          <div className={poster ? "lg:col-span-7 lg:col-start-1" : "max-w-5xl"}>
+            <p
+              className="font-display font-light leading-[1.12] text-[#fef2ed]"
+              style={{ fontSize: "clamp(2rem, 4.2vw, 4.4rem)", textShadow: "0 2px 24px rgba(20,6,6,0.55)" }}
+            >
+              {LOGLINE}
+            </p>
+            <p className="mt-10 md:mt-12 font-body text-[11px] tracking-[0.3em] uppercase text-[#fef2ed]/70">
+              Horror &middot; Drama
+            </p>
           </div>
-        )}
+          {poster && (
+            <div className="lg:col-span-4 lg:col-start-9 justify-self-start lg:justify-self-end">
+              <Poster src={poster} />
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

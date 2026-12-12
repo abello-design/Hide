@@ -1,12 +1,18 @@
 import Image from "next/image";
-import { TEAM } from "@/app/lib/team";
+import { TEAM, type TeamMember } from "@/app/lib/team";
 
 /*
  * SECTION 7 — The Team (after the Credits)
- * The three filmmakers behind HIDE: portrait, name, roles, bio. A portrait or bio that hasn't been
- * supplied yet simply isn't shown (see app/lib/team.ts).
+ * Alexander on the left: portrait above, bio below. Alexa and Saskia stacked on the right, each with
+ * their bio. A portrait or bio that hasn't been supplied yet simply isn't shown (see app/lib/team.ts).
  */
+
+function Roles({ m }: { m: TeamMember }) {
+  return <p className="font-body text-[11px] tracking-[0.28em] uppercase text-rose">{m.roles}</p>;
+}
+
 export default function TeamSection({ photos }: { photos: Record<string, string> }) {
+  const [lead, ...rest] = TEAM;
   return (
     <section id="team" className="leather-ground relative w-full min-h-[100svh] flex flex-col justify-center bg-shadow text-cream py-24 md:py-32 overflow-hidden">
       <div data-reveal="" className="px-6 md:px-12 flex items-center gap-5 mb-14 md:mb-20">
@@ -15,20 +21,37 @@ export default function TeamSection({ photos }: { photos: Record<string, string>
         <h2 className="font-body text-[11px] tracking-[0.3em] uppercase text-cream/70">The Team</h2>
       </div>
 
-      <ul className="px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-14 md:gap-8 lg:gap-14">
-        {TEAM.map((m, i) => (
-          <li key={m.slug} data-reveal="" style={{ ["--rd" as string]: `${0.1 * i}s` }} className="flex flex-col">
-            {photos[m.slug] && (
-              <div className="relative w-full overflow-hidden mb-6 md:mb-8" style={{ aspectRatio: "4 / 5" }}>
-                <Image src={photos[m.slug]} alt={m.name} fill sizes="(max-width: 768px) 100vw, 30vw" className="object-cover" />
+      <div className="px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12">
+        {/* Alexander: portrait above, bio below */}
+        <article data-reveal="" className="lg:col-span-6">
+          {photos[lead.slug] && (
+            <div className="relative w-full max-w-md overflow-hidden mb-8" style={{ aspectRatio: "4 / 5" }}>
+              <Image src={photos[lead.slug]} alt={lead.name} fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
+            </div>
+          )}
+          <Roles m={lead} />
+          <h3 className="mt-3 font-display font-light leading-none" style={{ fontSize: "clamp(2.4rem, 4.4vw, 4.4rem)" }}>{lead.name}</h3>
+          {lead.bio && <p className="mt-7 font-body text-[15px] leading-relaxed text-cream/75 max-w-xl">{lead.bio}</p>}
+        </article>
+
+        {/* Alexa and Saskia, stacked on the right */}
+        <div className="lg:col-span-5 lg:col-start-8 flex flex-col gap-14 lg:gap-16 lg:pt-2">
+          {rest.map((m, i) => (
+            <article key={m.slug} data-reveal="" style={{ ["--rd" as string]: `${0.1 * (i + 1)}s` }} className={`flex gap-6 ${i > 0 ? "border-t border-cream/15 pt-14 lg:pt-16" : ""}`}>
+              {photos[m.slug] && (
+                <div className="relative shrink-0 w-28 md:w-36 overflow-hidden self-start" style={{ aspectRatio: "4 / 5" }}>
+                  <Image src={photos[m.slug]} alt={m.name} fill sizes="144px" className="object-cover" />
+                </div>
+              )}
+              <div>
+                <Roles m={m} />
+                <h3 className="mt-3 font-display font-light leading-none" style={{ fontSize: "clamp(2rem, 3vw, 3rem)" }}>{m.name}</h3>
+                {m.bio && <p className="mt-5 font-body text-[14px] leading-relaxed text-cream/70 max-w-md">{m.bio}</p>}
               </div>
-            )}
-            <p className="font-body text-[11px] tracking-[0.28em] uppercase text-rose">{m.roles}</p>
-            <h3 className="mt-3 font-display font-light leading-none" style={{ fontSize: "clamp(2rem, 3.2vw, 3.2rem)" }}>{m.name}</h3>
-            {m.bio && <p className="mt-6 font-body text-[14px] leading-relaxed text-cream/70 max-w-md">{m.bio}</p>}
-          </li>
-        ))}
-      </ul>
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

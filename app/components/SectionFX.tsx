@@ -44,6 +44,8 @@ const EFFECTS: Record<string, FX> = {
     // It sits under the opener from the very top of the page, so the tear opens straight onto it.
     enter: ({ el, y, top }) => {
       el.style.setProperty("--ty", `${(-Math.max(0, top - y)).toFixed(1)}px`);
+      // The tear opens onto the bare flesh; the logline and poster fade in over it as the hide finishes opening.
+      el.style.setProperty("--pf", smooth(clamp((y / Math.max(1, top) - 0.55) / 0.35)).toFixed(3));
     },
     covered: ({ el, e }) => {
       const k = ease(e, 1);
