@@ -105,7 +105,7 @@ export default function Navbar() {
                         {/* Thin amber rule connecting button to dropdown */}
                         <div className="absolute top-4 left-1/2 -translate-x-1/2 w-px h-0 bg-ember-gold/30" />
 
-                        <div className="bg-black/96 border border-ember-gold/18 backdrop-blur-sm min-w-[200px] py-2">
+                        <div className="bg-[#100d0d] border border-cream/15 min-w-[220px] py-3 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
                           {/* Amber top rule */}
                           <div className="h-px bg-ember-gold/25 mx-4 mb-2" />
 
@@ -125,7 +125,7 @@ export default function Navbar() {
                             </Link>
                           ))}
 
-                          <div className="h-px bg-ember-gold/12 mx-4 mt-2" />
+                          <div className="h-px bg-ember-gold/[0.12] mx-4 mt-2" />
                         </div>
                       </motion.div>
                     )}
