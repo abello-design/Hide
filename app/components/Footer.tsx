@@ -12,7 +12,7 @@ const SOCIAL = [{ label: "Instagram", href: "https://instagram.com/hidethefilm" 
 export default function Footer() {
   const reduced = useReducedMotion();
   return (
-    <footer id="contact" className="leather-ground relative w-full bg-plum text-cream overflow-hidden">
+    <footer id="contact" className="relative w-full bg-plum text-cream overflow-hidden">
       <div className="relative z-10 px-6 md:px-12 pt-20 md:pt-28 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
         <div>
           <p className="font-body text-[11px] tracking-[0.3em] uppercase text-cream/55">A film by Alexander Bello</p>
