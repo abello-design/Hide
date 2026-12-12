@@ -31,7 +31,7 @@ export default function TeamSection({ photos }: { photos: Record<string, string>
           )}
           <Roles m={lead} />
           <h3 className="mt-3 font-display font-light leading-none" style={{ fontSize: "clamp(2.4rem, 4.4vw, 4.4rem)" }}>{lead.name}</h3>
-          {lead.bio && <p className="mt-7 font-body text-[15px] leading-relaxed text-cream/75 max-w-xl">{lead.bio}</p>}
+          {lead.bio && <div className="mt-7 space-y-4 font-body text-[15px] leading-relaxed text-cream/75 max-w-xl">{lead.bio.split("\n\n").map((para, j) => <p key={j}>{para}</p>)}</div>}
         </article>
 
         {/* Alexa and Saskia, stacked on the right */}
@@ -46,7 +46,7 @@ export default function TeamSection({ photos }: { photos: Record<string, string>
               <div>
                 <Roles m={m} />
                 <h3 className="mt-3 font-display font-light leading-none" style={{ fontSize: "clamp(2rem, 3vw, 3rem)" }}>{m.name}</h3>
-                {m.bio && <p className="mt-5 font-body text-[14px] leading-relaxed text-cream/70 max-w-md">{m.bio}</p>}
+                {m.bio && <div className="mt-5 space-y-4 font-body text-[14px] leading-relaxed text-cream/70 max-w-md">{m.bio.split("\n\n").map((para, j) => <p key={j}>{para}</p>)}</div>}
               </div>
             </article>
           ))}

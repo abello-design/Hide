@@ -13,10 +13,18 @@ export const CAST: CastMember[] = [
     character: "Aja Henry",
     actor: "Carla R Stewart",
     frame: "/cast-frames/aja.jpg", photo: "/cast/carla-r-stewart.png",
-    // DRAFT BIO: written from her public credits (Alliance Theatre, IBDB, IMDb). Needs Carla's or Adam's approval.
-    bio: "Carla R. Stewart is a Chicago-born actor and singer. On Broadway she was part of the original companies of the 2015 revival of The Color Purple and Tina: The Tina Turner Musical, and on tour she played Shug Avery in The Color Purple and Gran Georgeanna in Tina. On screen, she has appeared in FBI, Run the World, and Power Book III: Raising Kanan.",
+    // Bio as written in Alex's "Hide Info" doc.
+    bio: "Carla R Stewart is a proud native of Chicago, Illinois. She’s an AMDA NY graduate. Stewart has Original Broadway Cast credits for Tina, the Tina Turner Musical and The Color Purple revival, awarded a Tony for Best Revival, a Grammy, and an Emmy Award for Best Performance on a Daytime Television Show. Other credits include 1st national tours: Ghost-Oda Mae Brown, The Color Purple - Shug Avery, and Tina, The Tina Turner Musical - Gran Georgeanna. Television appearances: FBI, Wu Tang: An American Saga, Run The World, and Raising Kanan.",
   },
-  { slug: "kamire",               character: "Sol Henry",        actor: "Kamiré",               frame: "/cast-frames/sol.jpg", photo: "/cast/kamire.png"               },
+  {
+    slug: "kamire",
+    character: "Sol Henry",
+    actor: "Kamiré",
+    frame: "/cast-frames/sol.jpg",
+    photo: "/cast/kamire.png",
+    // Bio as written in Alex's "Hide Info" doc.
+    bio: "Born in Texas and raised in Nairobi, Kenya, Kamiré is a Kenyan-American actor based in New York City, working across film, television, and theatre. He earned a B.A. in Theatre from Fordham University and has appeared in NBC’s Law & Order, the upcoming A24 series Superfakes, and several independent films.\n\nKamiré discovered acting in middle school after his English teacher, who also taught drama, encouraged him to pursue performing. In addition to acting, he has modeled for i-D magazine, boutique jewelry designers, and independent fashion brands featured in British GQ. Outside of his creative work, he enjoys playing soccer, cooking new recipes, and spending far too much time at the movies as an AMC A-List member.",
+  },
   {
     slug: "ari-brand",
     character: "Francis Hughes",
@@ -30,7 +38,8 @@ export const CAST: CastMember[] = [
     character: "Patrick",
     actor: "John Paul Berry",
     frame: "/cast-frames/patrick.jpg", photo: "/cast/john-paul-berry.jpeg",
-    bio: "John Paul Berry is an actor, director, and writer based in New York City. A recent graduate of Carnegie Mellon University's School of Drama, he is drawn to productions that tell stories of resistance and imagine bold new futures. He can next be seen in the upcoming film Between Us and the River.",
+    // Bio as written in Alex's "Hide Info" doc.
+    bio: "John Paul Berry is an actor, director and writer based out of New York City. A recent graduate of Carnegie Mellon University’s Drama School, he is excited to be a part of productions that tell stories of resistance and bold new futures. You can find him in the upcoming film Between Us and the River.",
   },
   {
     slug: "taylor-nicole-kaplan",
@@ -45,6 +54,7 @@ export const CAST: CastMember[] = [
     character: "Reid",
     actor: "Kalet Ponce de León",
     frame: "/cast-frames/reid.jpg", photo: "/cast/kalet-ponce-de-leon.png",
-    bio: "Kalet Ponce de León is a first-generation Mexican-American actor based in Brooklyn, New York. Currently training at the William Esper Studio, he pursues work that is truthful, emotionally grounded, and deeply curious about what it means to be human. That curiosity extends into writing, music, and visual storytelling — each discipline informing the way he inhabits a role. Kalet brings empathy and quiet intensity to every project, with the hope of spending a career telling stories that resonate across cultures and generations.",
+    // Bio as written in Alex's "Hide Info" doc.
+    bio: "Kalet Ponce de León is a first-generation Mexican-American actor based in Brooklyn, New York. Currently training at the William Esper Studio, Kalet is committed to pursuing truthful, emotionally grounded work that explores what it means to be human. His curiosity extends beyond acting into writing, music, and visual storytelling, each enriching the way he approaches a role. Believing that great stories help us better understand ourselves and one another, Kalet brings empathy and quiet intensity to every project. He hopes to spend a lifetime telling stories that resonate across cultures and generations.",
   },
 ];

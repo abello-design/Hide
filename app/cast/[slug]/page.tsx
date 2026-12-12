@@ -46,7 +46,9 @@ export default function ActorPage({ params }: { params: { slug: string } }) {
               {member.actor}
             </h1>
             {member.bio && (
-              <p className="mt-10 max-w-xl font-body text-[15px] leading-[1.85] text-cream/75">{member.bio}</p>
+              <div className="mt-10 max-w-xl space-y-5 font-body text-[15px] leading-[1.85] text-cream/75">
+                {member.bio.split("\n\n").map((para, j) => <p key={j}>{para}</p>)}
+              </div>
             )}
           </div>
         </div>
