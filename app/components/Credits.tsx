@@ -5,9 +5,9 @@ import { useInView, useReducedMotion } from "framer-motion";
 import { CAST_CREDITS, CREW, KICKSTARTER, SPECIAL_THANKS, STARRING, TOP_BILLING, type Credit } from "@/app/lib/credits";
 
 /*
- * SECTION 8 — End credits
- * The film's own end credits, rolling upward in a window at a slow, steady speed, like the end of
- * the film. Grab and drag to scrub; scroll and keyboard work natively; a button pauses the roll.
+ * SECTION 7 — End credits
+ * The film's own end credits, rolling upward on a cinema screen at a slow, steady speed, like the
+ * end of the film: a lit projection surface in a dark room, with rows of seats in front of it. Grab and drag to scrub; scroll and keyboard work natively; a button pauses the roll.
  * Reduced motion: no roll, just a scrollable list.
  */
 
@@ -26,6 +26,42 @@ function Pair({ c }: { c: Credit }) {
 
 function Heading({ children }: { children: React.ReactNode }) {
   return <p className="mt-24 mb-6 text-center font-body text-[11px] tracking-[0.34em] uppercase text-rose">{children}</p>;
+}
+
+
+/* Two rows of theatre seat backs, in silhouette, in front of the screen. */
+function Seats() {
+  const back = Array.from({ length: 23 }, (_, i) => i);
+  const front = Array.from({ length: 17 }, (_, i) => i);
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1200 150"
+      preserveAspectRatio="xMidYMax slice"
+      className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-0 w-[124%] h-[clamp(64px,9vw,124px)]"
+      style={{ maskImage: "linear-gradient(to bottom, #000 70%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 70%, transparent 100%)" }}
+    >
+      <defs>
+        {/* lit from the screen above: a faint rim on top, black below */}
+        <linearGradient id="seat-back" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2a201d" />
+          <stop offset="0.12" stopColor="#100b0a" />
+          <stop offset="1" stopColor="#050303" />
+        </linearGradient>
+        <linearGradient id="seat-front" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#241b18" />
+          <stop offset="0.1" stopColor="#0a0706" />
+          <stop offset="1" stopColor="#030202" />
+        </linearGradient>
+      </defs>
+      {back.map((i) => (
+        <rect key={`b${i}`} x={i * 54 - 20} y={44} width={46} height={110} rx={15} fill="url(#seat-back)" />
+      ))}
+      {front.map((i) => (
+        <rect key={`f${i}`} x={i * 74 - 30} y={78} width={64} height={90} rx={20} fill="url(#seat-front)" />
+      ))}
+    </svg>
+  );
 }
 
 export default function Credits() {
@@ -65,7 +101,7 @@ export default function Credits() {
   const touch = () => { hold.current = performance.now(); };
 
   return (
-    <section id="credits" className="leather-ground relative w-full bg-[#0b0909] text-cream py-24 md:py-32 overflow-hidden">
+    <section id="credits" className="leather-ground relative w-full min-h-[100svh] flex flex-col justify-center bg-[#0b0909] text-cream py-24 md:py-32 overflow-hidden">
       <div data-reveal="" className="px-6 md:px-12 flex items-center justify-between gap-6 mb-10">
         <div className="flex items-center gap-5">
           <span className="font-body text-[11px] tracking-[0.3em] text-cream/60">07</span>
@@ -82,13 +118,25 @@ export default function Credits() {
         </button>
       </div>
 
+      {/* The theatre: light spilling off the screen, the screen itself, the seats in front */}
+      <div className="relative mx-auto w-[min(880px,84vw)] pb-[clamp(36px,5.5vw,76px)] [--scr:54svh] md:[--scr:min(56vh,calc(min(880px,84vw)*0.5625))]">
+        <div aria-hidden="true" className="pointer-events-none absolute -inset-x-[10%] -top-[14%] bottom-[2%] bg-[radial-gradient(ellipse_at_50%_42%,rgba(232,214,200,0.14),rgba(232,214,200,0.05)_45%,transparent_70%)]" />
+        <div
+          className="screen relative overflow-hidden bg-[#0a0909]"
+          style={{
+            height: "var(--scr)",
+            boxShadow: "0 0 0 1px rgba(242,234,227,0.07), 0 0 0 10px #040303, 0 20px 160px -10px rgba(232,214,200,0.17)",
+          }}
+        >
+          {/* projector hotspot, under the text */}
+          <div aria-hidden="true" className="screen-light pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(240,226,214,0.09),rgba(240,226,214,0.025)_55%,transparent_80%)]" />
       <div
         ref={boxRef}
         tabIndex={0}
         role="region"
         aria-label="End credits"
-        className="relative mx-auto max-w-4xl h-[78vh] overflow-y-auto overscroll-contain px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden cursor-grab active:cursor-grabbing focus-visible:outline focus-visible:outline-1 focus-visible:outline-cream/40"
-        style={{ maskImage: "linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%)" }}
+        className="absolute inset-0 overflow-y-auto overscroll-contain px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden cursor-grab active:cursor-grabbing focus-visible:outline focus-visible:outline-1 focus-visible:outline-cream/40"
+        style={{ maskImage: "linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 96%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 96%)" }}
         onWheel={touch}
         data-native-scroll=""
         onKeyDown={touch}
@@ -107,7 +155,7 @@ export default function Credits() {
         onPointerUp={() => { drag.current = null; touch(); }}
         onPointerCancel={() => { drag.current = null; }}
       >
-        <div className="pt-[34vh] pb-[40vh] select-none">
+        <div className="mx-auto max-w-3xl select-none [text-shadow:0_0_14px_rgba(255,244,232,0.14)]" style={{ paddingTop: "calc(var(--scr) * 0.82)", paddingBottom: "var(--scr)" }}>
           {TOP_BILLING.map((c, i) => (
             <div key={c.role + i} className="text-center py-5">
               <p className="font-body text-[10px] md:text-[11px] tracking-[0.3em] uppercase text-cream/55">{c.role}</p>
@@ -158,6 +206,11 @@ export default function Credits() {
 
           <p className="mt-24 text-center font-body text-[11px] tracking-[0.3em] uppercase text-cream/55">&copy; 2026 Alexander Bello</p>
         </div>
+      </div>
+          {/* edge falloff and a little grain, over the text */}
+          <div aria-hidden="true" className="screen-grain pointer-events-none absolute inset-0 shadow-[inset_0_0_120px_rgba(0,0,0,0.65)]" />
+        </div>
+        <Seats />
       </div>
     </section>
   );
