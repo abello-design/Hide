@@ -7,8 +7,9 @@ import { CAST_CREDITS, CREW, KICKSTARTER, SPECIAL_THANKS, STARRING, TOP_BILLING,
 /*
  * SECTION 7 — End credits
  * The film's own end credits, rolling upward on a cinema screen at a slow, steady speed, like the
- * end of the film: a lit projection surface in a dark room, with rows of seats in front of it. Grab and drag to scrub; scroll and keyboard work natively; a button pauses the roll.
- * Reduced motion: no roll, just a scrollable list.
+ * end of the film: a lit projection surface in a dark room, with rows of seats in front of it.
+ * The roll never reacts to scrolling or dragging: the page scrolls past it as normal and it keeps
+ * rolling. Only the Pause button stops it. Reduced motion: no roll, just a scrollable list.
  */
 
 const SPEED = 34; // px per second
@@ -66,39 +67,37 @@ function Seats() {
 
 export default function Credits() {
   const boxRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(boxRef, { amount: 0.5 });
+  const rollRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(boxRef, { amount: 0 });
   const reduced = useReducedMotion();
   const [paused, setPaused] = useState(false);
-  const hold = useRef(0); // time of last manual interaction
-  const drag = useRef<{ y: number; top: number } | null>(null);
+  const pos = useRef(0); // px rolled so far, kept across pauses
 
   useEffect(() => {
-    if (!inView || paused || reduced) return;
+    const roll = rollRef.current;
+    if (!roll) return;
     const box = boxRef.current;
-    if (!box) return;
-    let raf = 0, prev = performance.now(), acc = box.scrollTop, endAt = 0;
+    if (reduced) { roll.style.transform = ""; box?.setAttribute("tabindex", "0"); return; } // scrollable by keyboard
+    box?.removeAttribute("tabindex");
+    roll.style.transform = `translate3d(0, ${-pos.current}px, 0)`;
+    if (!inView || paused || !box) return;
+    let raf = 0, prev = performance.now(), endAt = 0;
     const tick = (now: number) => {
       const dt = Math.min(64, now - prev) / 1000;
       prev = now;
-      if (drag.current || now - hold.current < 2200) {
-        acc = box.scrollTop;
+      const max = roll.scrollHeight - box.clientHeight;
+      if (pos.current >= max) {
+        if (!endAt) endAt = now;
+        if (now - endAt > 3500) { pos.current = 0; endAt = 0; } // back to the top
       } else {
-        const max = box.scrollHeight - box.clientHeight;
-        if (acc >= max - 1) {
-          if (!endAt) endAt = now;
-          if (now - endAt > 3500) { acc = 0; box.scrollTop = 0; endAt = 0; } // back to the top
-        } else {
-          acc += SPEED * dt;
-          box.scrollTop = acc;
-        }
+        pos.current = Math.min(max, pos.current + SPEED * dt);
       }
+      roll.style.transform = `translate3d(0, ${-pos.current.toFixed(2)}px, 0)`;
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [inView, paused, reduced]);
-
-  const touch = () => { hold.current = performance.now(); };
 
   return (
     <section id="credits" className="leather-ground relative w-full min-h-[100svh] flex flex-col justify-center bg-[#0b0909] text-cream py-24 md:py-32 overflow-hidden">
@@ -132,30 +131,14 @@ export default function Credits() {
           <div aria-hidden="true" className="screen-light pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(240,226,214,0.09),rgba(240,226,214,0.025)_55%,transparent_80%)]" />
       <div
         ref={boxRef}
-        tabIndex={0}
         role="region"
         aria-label="End credits"
-        className="absolute inset-0 overflow-y-auto overscroll-contain px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden cursor-grab active:cursor-grabbing focus-visible:outline focus-visible:outline-1 focus-visible:outline-cream/40"
+        // Rolling: nothing here takes the wheel, touch or a drag, so the page scrolls past normally.
+        // Reduced motion: a plain scrollable list instead.
+        className="absolute inset-0 px-6 overflow-hidden motion-reduce:overflow-y-auto motion-reduce:overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline focus-visible:outline-1 focus-visible:outline-cream/40"
         style={{ maskImage: "linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 96%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 96%)" }}
-        onWheel={touch}
-        data-native-scroll=""
-        onKeyDown={touch}
-        onTouchStart={touch}
-        onPointerDown={(e) => {
-          touch();
-          if (e.pointerType !== "mouse") return;
-          drag.current = { y: e.clientY, top: e.currentTarget.scrollTop };
-          e.currentTarget.setPointerCapture(e.pointerId);
-        }}
-        onPointerMove={(e) => {
-          if (!drag.current) return;
-          e.currentTarget.scrollTop = drag.current.top - (e.clientY - drag.current.y);
-          touch();
-        }}
-        onPointerUp={() => { drag.current = null; touch(); }}
-        onPointerCancel={() => { drag.current = null; }}
       >
-        <div className="mx-auto max-w-3xl select-none [text-shadow:0_0_14px_rgba(255,244,232,0.14)]" style={{ paddingTop: "calc(var(--scr) * 0.82)", paddingBottom: "var(--scr)" }}>
+        <div ref={rollRef} className="mx-auto max-w-3xl select-none will-change-transform [text-shadow:0_0_14px_rgba(255,244,232,0.14)]" style={{ paddingTop: "calc(var(--scr) * 0.82)", paddingBottom: "var(--scr)" }}>
           {TOP_BILLING.map((c, i) => (
             <div key={c.role + i} className="text-center py-5">
               <p className="font-body text-[10px] md:text-[11px] tracking-[0.3em] uppercase text-cream/55">{c.role}</p>
